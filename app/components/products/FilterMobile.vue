@@ -25,6 +25,7 @@
     <transition name="slide">
       <div
         v-if="drawerOpen"
+        data-products-mobile-drawer
         class="fixed top-0 right-0 h-full w-full bg-primary z-50 flex flex-col shadow"
       >
         <!-- Header -->
@@ -43,7 +44,9 @@
         </div>
 
         <!-- Content -->
-        <div class="flex-1 overflow-y-auto px-4 py-4">
+        <div
+          class="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 py-4"
+        >
           <!-- دسته بندی -->
           <div v-if="currentTab === 'categories'">
             <ProductsFilters
@@ -175,7 +178,11 @@ const emit = defineEmits([
   "apply-filter",
 ]);
 
-const drawerOpen = ref(false);
+const drawerOpen = useState("products-mobile-drawer-open", () => false);
+
+onBeforeUnmount(() => {
+  drawerOpen.value = false;
+});
 const currentTab = ref("");
 const currentTabLabel = computed(
   () => tabs.find((t) => t.key === currentTab.value)?.label || "",
@@ -227,5 +234,12 @@ function applyFilters() {
 .slide-enter-from,
 .slide-leave-to {
   transform: translateX(100%);
+}
+
+@media (width < 64rem) {
+  html:has([data-products-mobile-drawer]),
+  body:has([data-products-mobile-drawer]) {
+    overflow: hidden;
+  }
 }
 </style>

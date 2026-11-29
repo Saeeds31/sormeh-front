@@ -1,4 +1,3 @@
-<!-- components/auth/LoginModal.vue -->
 <template>
   <Teleport to="body">
     <Transition name="fade">
@@ -38,7 +37,6 @@
             </p>
           </div>
 
-          <!-- تب‌ها فقط تا قبل از مرحله ثبت‌نام نمایش داده می‌شوند. -->
           <div
             v-if="activeTab !== 'register'"
             class="mb-6 grid grid-cols-2 rounded-xl border border-gray-200 bg-gray-100 p-1"
@@ -72,7 +70,6 @@
             </button>
           </div>
 
-          <!-- ورود با کد: دریافت شماره -->
           <form
             v-if="activeTab === 'otp' && otpSubStep === 'enter-mobile'"
             class="space-y-4"
@@ -134,7 +131,6 @@
             </button>
           </form>
 
-          <!-- ورود با کد: تأیید کد شش‌رقمی مطابق API فایل اصلی -->
           <div
             v-else-if="activeTab === 'otp' && otpSubStep === 'verify-code'"
             class="space-y-4"
@@ -234,7 +230,6 @@
             </div>
           </div>
 
-          <!-- ورود با رمز عبور -->
           <form
             v-else-if="activeTab === 'password'"
             class="space-y-4"
@@ -340,7 +335,6 @@
             </button>
           </form>
 
-          <!-- ثبت‌نام پس از پاسخ need_register از API -->
           <div v-else-if="activeTab === 'register'" class="space-y-4">
             <div class="text-center">
               <h4 class="text-base font-bold text-gray-800">
@@ -429,8 +423,8 @@ const { checkMobile, sendOtp, verifyOtp, loginWithPassword, register } =
   useApiAuth();
 const { loginModal } = useAuth();
 
-const activeTab = ref("otp"); // otp | password | register
-const otpSubStep = ref("enter-mobile"); // enter-mobile | verify-code
+const activeTab = ref("otp");
+const otpSubStep = ref("enter-mobile");
 
 const mobile = ref("");
 const password = ref("");
@@ -438,7 +432,7 @@ const fullName = ref("");
 const showPassword = ref(false);
 const btnLoader = ref(false);
 
-const OTP_LENGTH = 6; // مطابق فایل اصلی و قرارداد فعلی API
+const OTP_LENGTH = 6;
 const otpDigits = ref(Array(OTP_LENGTH).fill(""));
 const otp = computed(() => otpDigits.value.join(""));
 const isValidOtp = computed(() => /^\d{6}$/.test(otp.value));
@@ -489,7 +483,6 @@ function closeModal() {
 function switchTab(tab) {
   if (btnLoader.value || activeTab.value === tab) return;
   activeTab.value = tab;
-  // وضعیت کد و تایمر هنگام جابه‌جایی تب‌ها حفظ می‌شود.
 }
 
 function editMobile() {
@@ -535,7 +528,6 @@ function handleOtpPaste(event, index) {
 
   if (!pasted) return;
 
-  // برای چسباندن یک کد کامل، از خانه اول آغاز می‌کنیم.
   const startIndex = pasted.length === OTP_LENGTH ? 0 : index;
   const digits = [...otpDigits.value];
 
@@ -563,8 +555,6 @@ async function handleMobileSubmit() {
   try {
     const phone = mobile.value.trim();
 
-    // بررسی شماره از فایل اصلی حفظ شده است. انتخاب تب «کد تأیید»
-    // به این معناست که حتی کاربر موجود نیز کد دریافت کند.
     await checkMobile(phone);
     await sendOtp(phone);
 
@@ -673,7 +663,6 @@ async function handleSuccessfulLogin(data) {
   toast.success(`خوش آمدید ${data.user.full_name || data.user.mobile}`);
   closeModal();
 
-  // رفتار هدایت فایل اصلی؛ بدون reload یا تغییر منطق سبد خرید.
   window.location.href = localStorage.getItem("lastPage") ?? "/";
 }
 

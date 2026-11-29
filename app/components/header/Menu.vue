@@ -6,7 +6,6 @@
   >
     <div class="mx-auto">
       <div class="flex items-center justify-between">
-        <!-- Desktop Menu -->
         <div class="hidden md:flex items-center">
           <ul class="flex flex-row items-center gap-8">
             <!-- آیتم استاتیک دسته بندی محصولات با مگامنو -->
@@ -287,7 +286,6 @@ const resolveLink = (item) => {
 const normalizeMenus = (rawMenus) => {
   if (!Array.isArray(rawMenus)) return [];
 
-  // فیلتر کردن «دسته بندی محصولات» از لیست API اصلی تا تکراری نشود
   return rawMenus
     .filter((m) => (m?.title || "").trim() !== "دسته بندی محصولات")
     .map((m) => ({

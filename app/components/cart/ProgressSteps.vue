@@ -1,4 +1,3 @@
-<!-- components/cart/ProgressSteps.vue -->
 <template>
   <div class="flex justify-center items-center mb-4 md:mb-8 flex-wrap">
     <div class="flex items-center gap-3 md:gap-4">

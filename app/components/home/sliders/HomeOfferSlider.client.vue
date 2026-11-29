@@ -1,4 +1,3 @@
-<!-- app/components/home/sliders/HomeOfferSlider.client.vue -->
 <template>
   <div class="relative w-full h-full newProductHome">
     <Swiper

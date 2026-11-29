@@ -1,4 +1,3 @@
-<!-- app/components/header/TopBar.vue -->
 <template>
   <section
     v-if="siteData"

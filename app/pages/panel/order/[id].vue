@@ -704,7 +704,7 @@ const formatPrice = (price) => {
 };
 const bankCardNumber = ref("5892-1017-8809-8685");
 const bankShebaNumber = ref("IR580150000003001842920766");
-const bankAccountOwner = ref("ادریس سرشار - بانک ملت");
+const bankAccountOwner = ref("ادریس سرشار - بانک سپه");
 const formatDate = (date) => {
   if (!date) return "---";
   try {

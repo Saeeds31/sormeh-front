@@ -1,6 +1,5 @@
 <template>
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5">
-    <!-- Title -->
     <div
       class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 my-6 pb-4 border-b-2 border-gray-200"
     >
@@ -10,7 +9,6 @@
       >
     </div>
 
-    <!-- Comments -->
     <div class="space-y-6">
       <CommentItem
         v-for="comment in comments"
@@ -23,7 +21,6 @@
       />
     </div>
 
-    <!-- No comments -->
     <div v-if="comments.length === 0" class="text-center py-16">
       <p class="text-base text-gray-500 m-0">
         هنوز نظری ثبت نشده است. اولین نفری باشید که نظر می‌دهد!

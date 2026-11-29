@@ -1,7 +1,5 @@
-<!-- app/components/Contact/FormSection.vue -->
 <template>
   <section class="flex flex-col lg:flex-row-reverse items-center gap-12">
-    <!-- فرم ارسال پیام و توضیحات (در سمت چپ) -->
     <div class="w-full lg:w-7/12 flex flex-col space-y-6 order-2 lg:order-1">
       <div class="space-y-2 text-right">
         <h2 class="text-2xl lg:text-3xl font-bold text-gray-900">
@@ -99,7 +97,6 @@
       </form>
     </div>
 
-    <!-- بنر گرافیکی لوازم آرایشی (دقیقاً مطابق تصویر در سمت راست) -->
     <div class="w-full lg:w-5/12 flex justify-center order-1 lg:order-2">
       <div class="relative w-full rounded-2lg overflow-hidden">
         <SharedAppImage

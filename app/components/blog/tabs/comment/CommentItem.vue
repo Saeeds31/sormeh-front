@@ -2,7 +2,6 @@
   <div
     class="flex flex-col sm:flex-row gap-4 p-5 rounded-xl hover:shadow-md transition-shadow"
   >
-    <!-- Avatar -->
     <figure class="flex-shrink-0 m-0 flex justify-center sm:block">
       <SharedAppImage
         :src="comment.avatar"
@@ -11,10 +10,8 @@
       />
     </figure>
 
-    <!-- Content -->
     <div class="flex-1">
       <div class="flex flex-col gap-2 mb-2">
-        <!-- Name + Date -->
         <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
           <h3 class="text-sm sm:text-base font-bold m-0">
             {{ comment.name }}
@@ -25,16 +22,13 @@
         </div>
       </div>
 
-      <!-- Comment Text -->
       <p class="text-sm sm:text-base leading-relaxed mb-3 m-0">
         {{ comment.text }}
       </p>
 
-      <!-- Buttons -->
       <div
         class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 flex-wrap"
       >
-        <!-- Reply Button -->
         <button
           v-if="!isReply"
           @click="toggleReply"
@@ -43,7 +37,6 @@
           {{ showReplyForm ? "لغو" : "پاسخ دهید" }}
         </button>
 
-        <!-- Like / Dislike -->
         <div class="flex gap-3">
           <button
             @click="$emit('like', comment.id)"
@@ -63,7 +56,6 @@
         </div>
       </div>
 
-      <!-- Reply Form -->
       <div v-if="showReplyForm" class="mt-4 p-4 bg-accent rounded-inner">
         <textarea
           v-model="replyText"
@@ -83,7 +75,6 @@
     </div>
   </div>
 
-  <!-- Replies -->
   <div
     v-if="comment.replies?.length"
     class="mr-2 sm:mr-10 mt-3 space-y-3 border-r pr-3"

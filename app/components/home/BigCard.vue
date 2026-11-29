@@ -1,4 +1,3 @@
-<!-- app/components/home/BigCard.vue -->
 <template>
   <article
     v-if="card"

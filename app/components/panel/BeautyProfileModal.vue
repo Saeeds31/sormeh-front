@@ -1,4 +1,3 @@
-<!-- app/components/panel/BeautyProfileModal.vue -->
 <template>
   <div
     v-if="show"
@@ -140,6 +139,7 @@
 <script setup>
 import { onBeforeUnmount, ref, watch } from "vue";
 import { X } from "lucide-vue-next";
+import { toast } from "vue3-toastify";
 
 const props = defineProps({
   show: {
@@ -158,6 +158,10 @@ const loading = ref(false);
 const submitting = ref(false);
 const loadError = ref("");
 const submitError = ref("");
+function showSubmitError(message) {
+  submitError.value = message;
+  toast.error(message);
+}
 
 watch(
   () => props.show,
@@ -238,9 +242,8 @@ async function submit() {
       specification_id: Number(specificationId),
       specification_value_id: Number(valueId),
     }));
-
   if (selections.length === 0) {
-    submitError.value = "حداقل یک انتخاب الزامی است.";
+    showSubmitError("حداقل یک انتخاب الزامی است.");
     return;
   }
 
@@ -250,22 +253,30 @@ async function submit() {
     const response = await $api.post("/front/specifications/user-selections", {
       selections,
     });
-    const payload = response.data || response;
+
+    const payload = response.data ?? response;
 
     if (!payload.success) {
-      submitError.value =
-        payload.message || "ذخیره اطلاعات انجام نشد؛ لطفاً دوباره تلاش کنید.";
+      showSubmitError(
+        payload.message ||
+          "ذخیره پروفایل بیوتی انجام نشد؛ لطفاً دوباره تلاش کنید.",
+      );
       return;
     }
 
+    void refreshNuxtData("panel-club-points");
+    toast.success("پروفایل بیوتی با موفقیت ذخیره شد.");
     emit("saved");
     emit("close");
   } catch (error) {
     console.error("Error saving beauty profile:", error);
-    submitError.value =
-      error.response?.data?.errors?.selections?.[0] ||
-      error.response?.data?.message ||
-      "خطا در ثبت اطلاعات، لطفاً مجدداً تلاش فرمایید.";
+
+    const data = error?.response?.data;
+    showSubmitError(
+      data?.errors?.selections?.[0] ||
+        data?.message ||
+        "خطا در ذخیره پروفایل بیوتی؛ لطفاً دوباره تلاش کنید.",
+    );
   } finally {
     submitting.value = false;
   }

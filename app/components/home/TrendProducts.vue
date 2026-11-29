@@ -1,4 +1,3 @@
-<!-- app/components/home/TrendProducts.vue -->
 <script setup>
 import { ref, computed } from "vue";
 import SharedSectionSliderHeader from "@/components/shared/SectionSliderHeader.vue";
@@ -105,7 +104,6 @@ const scrollPrevMobile = () => {
         </div>
       </div>
 
-      <!-- اسلایدر موبایل، مشابه VotedRestockSection -->
       <div ref="mobileContainerRef" class="w-full sm:hidden">
         <ClientOnly>
           <MobileDoubleRowSlider :products="trends" />

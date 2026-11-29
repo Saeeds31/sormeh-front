@@ -561,7 +561,7 @@
               <span class="text-base">
                 <Coin class="w-10" />
               </span>
-              <span class="font-medium">
+              <span class="font-medium max-md:text-center">
                 با ثبت این سفارش،
                 {{ expectedCoins.toLocaleString("fa-IR") }} عدد سکه به شما تعلق
                 می‌گیرد!
@@ -643,7 +643,7 @@ const reservationType = ref("none");
 // ===== اطلاعات حساب برای کارت به کارت =====
 const bankCardNumber = ref("5892-1017-8809-8685");
 const bankShebaNumber = ref("IR580150000003001842920766");
-const bankAccountOwner = ref("ادریس سرشار - بانک ملت");
+const bankAccountOwner = ref("ادریس سرشار - بانک سپه");
 
 // ===== انتخاب درگاه (انتخاب درگاه، روش را روی اینترنتی می‌گذارد) =====
 const selectGateway = (gateway) => {

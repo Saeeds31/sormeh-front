@@ -1,4 +1,3 @@
-<!-- app/components/home/HomeInstagramBanner.vue -->
 <script setup>
 defineProps({
   title: {

@@ -1,4 +1,3 @@
-<!-- app/components/about/HeroCollage.vue -->
 <template>
   <section class="relative overflow-hidden pt-4">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

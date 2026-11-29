@@ -146,7 +146,8 @@ try {
         !isCheckoutPage &&
         !isCategoryPage &&
         !showCartSidebar &&
-        !isMobileMenuOpen
+        !isMobileMenuOpen &&
+        !isProductsDrawerOpen
       "
     />
   </div>
@@ -163,6 +164,10 @@ const route = useRoute();
 const loadingStore = useLoadingStore();
 const categoryStore = useCategoryStore();
 const isMobileMenuOpen = ref(false);
+const isProductsDrawerOpen = useState(
+  "products-mobile-drawer-open",
+  () => false,
+);
 
 // تشخیص صفحه محصول
 const isProductPage = computed(() => /^\/product\//.test(route.path));

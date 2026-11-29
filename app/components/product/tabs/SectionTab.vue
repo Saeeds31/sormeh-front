@@ -1,4 +1,3 @@
-<!-- app/components/product/tabs/SectionTab.vue -->
 <!-- <template>
   <div class="w-full" dir="rtl">
     <div
@@ -364,7 +363,7 @@ const submitComment = () => {
                 <div
                   class="flex items-center justify-between gap-2 mt-2 border-gray-100 bg-gray-50/70 p-2 rounded-xl"
                 >
-                  <span class="relative z-20 btn !text-sm !px-3">
+                  <span class="relative z-10 btn !text-sm !px-3">
                     افزودن به سبد خرید
                   </span>
                   <div class="flex flex-col items-start min-w-0">

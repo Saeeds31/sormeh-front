@@ -48,6 +48,13 @@ export const useApi = () => {
     const res = await $api.get(`/front/articles/${id}`);
     return res.data;
   };
+  const postArticleComment = async (articleId, payload) => {
+    const res = await $api.post(
+      `/front/articles/${articleId}/comments`,
+      payload,
+    );
+    return res.data;
+  };
 
   const submitContact = async (data) => {
     const res = await $api.post("/front/contacts", {
@@ -301,5 +308,8 @@ export const useApi = () => {
     chargeWallet,
     getCheckoutSummary,
     getSimilarProducts,
+
+    getBlogDetail,
+    postArticleComment,
   };
 };

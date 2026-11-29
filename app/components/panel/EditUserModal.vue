@@ -1,4 +1,3 @@
-<!-- app/components/panel/EditUserModal.vue -->
 <template>
   <div
     v-if="show"
@@ -186,10 +185,6 @@ function toEnglishDigits(value) {
     .replace(/[٠-٩]/g, (digit) => "٠١٢٣٤٥٦٧٨٩".indexOf(digit));
 }
 
-/**
- * مقدار API را برای نمایش به YYYY/MM/DD تبدیل می‌کند.
- * مثال: 1374-01-05T20:34:16.000000Z → 1374/01/05
- */
 function formatBirthDateForInput(value) {
   if (!value) return "";
 
@@ -202,10 +197,6 @@ function formatBirthDateForInput(value) {
   return `${year}/${month}/${day}`;
 }
 
-/**
- * ورودی را به ارقام انگلیسی و قالب YYYY/MM/DD محدود می‌کند.
- * با تکمیل هر بخش، / به‌طور خودکار اضافه می‌شود.
- */
 function handleBirthDateInput(event) {
   const input = event.target;
   const rawValue = toEnglishDigits(input.value);
@@ -228,10 +219,6 @@ function handleBirthDateInput(event) {
   input.setSelectionRange(formatted.length, formatted.length);
 }
 
-/**
- * هنگام تایپ، پس از تکمیل سال یا ماه، جداکننده به‌صورت خودکار درج می‌شود.
- * Backspace و کلیدهای حرکتی دست‌نخورده می‌مانند.
- */
 function handleBirthDateKeydown(event) {
   if (
     event.ctrlKey ||
@@ -261,7 +248,6 @@ function normalizeBirthDateForApi(value) {
     return "";
   }
 
-  // خروجی API: YYYY-MM-DD؛ بدون ساخت Date و بدون تبدیل timezone
   return `${year}-${month}-${day}`;
 }
 
@@ -282,6 +268,7 @@ watch(
 );
 
 const { updateUserProfile } = useApi();
+const userProfile = useState("panel-user-profile", () => null);
 
 async function saveUser() {
   console.info("[EditUserModal] submit");
@@ -324,8 +311,32 @@ async function saveUser() {
       updateData.password_confirmation = confirmPassword.value;
     }
 
-    await updateUserProfile(updateData);
+    const { user } = await updateUserProfile(updateData);
+    const profilePatch = {
+      full_name: user.full_name,
+      mobile: user.mobile,
+      avatar: user.avatar,
+    };
 
+    userProfile.value = {
+      ...(userProfile.value ?? props.userData ?? {}),
+      ...profilePatch,
+    };
+
+    try {
+      const cachedUser = JSON.parse(localStorage.getItem("user") || "null");
+      localStorage.setItem(
+        "user",
+        JSON.stringify({
+          ...(cachedUser ?? userProfile.value),
+          ...profilePatch,
+        }),
+      );
+    } catch (error) {
+      console.warn("ذخیره نسخه محلی پروفایل انجام نشد:", error);
+    }
+
+    void refreshNuxtData("panel-club-points");
     toast.success("اطلاعات با موفقیت به‌روزرسانی شد");
     emit("save");
     emit("close");

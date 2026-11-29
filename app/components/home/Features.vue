@@ -1,4 +1,3 @@
-<!-- components/home/Features.vue -->
 <template>
   <section class="mx-auto container">
     <div
@@ -87,5 +86,4 @@ const features: FeatureItem[] = [
 ];
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>

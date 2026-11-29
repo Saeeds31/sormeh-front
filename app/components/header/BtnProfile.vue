@@ -1,4 +1,3 @@
-<!-- components/header/BtnProfile.vue -->
 <template>
   <!-- Profile Button - لاگین نکرده -->
   <button
@@ -82,7 +81,6 @@
     </transition>
   </div>
 
-  <!-- Login Modal -->
   <AuthLoginModal v-if="loginModal" />
 </template>
 
@@ -114,7 +112,6 @@ const handleLogout = async () => {
   navigateTo("/");
 };
 
-// بستن dropdown با کلیک خارج از آن
 const handleClickOutside = (event) => {
   if (dropdownRef.value && !dropdownRef.value.contains(event.target)) {
     isDropdownOpen.value = false;

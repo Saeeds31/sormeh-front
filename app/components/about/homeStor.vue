@@ -1,4 +1,3 @@
-<!-- app/components/sections/home/AboutStoreSection.vue -->
 <template>
   <section
     class="w-full mb-12 lg:my-0 px-4 md:px-12 lg:px-20 overflow-visible"

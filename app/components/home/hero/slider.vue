@@ -1,4 +1,3 @@
-<!-- app/components/home/hero/slider.vue -->
 <template>
   <div
     v-if="validSlides.length"

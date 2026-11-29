@@ -1,3 +1,4 @@
+// server/api/sitemap-urls.ts
 export default defineEventHandler(async () => {
   try {
     const data = await $fetch<{
@@ -8,7 +9,7 @@ export default defineEventHandler(async () => {
         changefreq: string;
         priority: string;
       }>;
-    }>("https://api.sormeh-online.com/api/v1/sitemap-urls");
+    }>("https://api.sismonijavid.ir/api/v1/sitemap-urls");
 
     return data?.data ?? [];
   } catch (error) {

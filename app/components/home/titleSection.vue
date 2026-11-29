@@ -1,4 +1,3 @@
-<!-- app/components/home/titleSection.vue -->
 <template>
   <div class="text-center">
     <h2 class="text-lg lg:text-3xl font-bold">

@@ -1,4 +1,3 @@
-<!-- app/components/home/ClubBanner.vue -->
 <template>
   <section class="w-full mx-auto container md:pb-10">
     <div class="relative">

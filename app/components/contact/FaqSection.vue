@@ -62,9 +62,7 @@ const toggleFaq = (index) => {
       :key="gIdx"
       class="flex flex-col space-y-6 text-right"
     >
-      <!-- سربرگ مطابق طرح جدید -->
       <div class="relative mb-2 flex items-center justify-between mb-6">
-        <!-- عنوان در سمت راست -->
         <div class="relative z-10 bg-white pr-4">
           <h2
             class="flex items-center gap-2 text-lg lg:text-xl font-bold text-strong pl-2"
@@ -74,18 +72,15 @@ const toggleFaq = (index) => {
           </h2>
         </div>
 
-        <!-- خط افقی سراسری -->
         <div
           class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gray-200"
         />
 
-        <!-- آیکون در سمت چپ -->
         <div class="relative z-10 bg-white pr-6 text-[#4a2e56]">
           <Frame />
         </div>
       </div>
 
-      <!-- لیست آکاردئون‌ها -->
       <div class="space-y-4">
         <div
           v-for="(item, idx) in faqGroup.items || []"
@@ -98,13 +93,11 @@ const toggleFaq = (index) => {
             class="w-full p-5 lg:p-6 flex items-start justify-between gap-4 text-right cursor-pointer select-none bg-white"
             @click="toggleFaq(idx)"
           >
-            <!-- عنوان سوال در سمت راست -->
             <div class="flex-1 text-right">
               <span class="text-sm lg:text-base font-bold text-gray-900">
                 {{ item.question }}
               </span>
 
-              <!-- متن پاسخ با ترنزیشن نرم -->
               <transition
                 enter-active-class="transition-all duration-300 ease-out"
                 leave-active-class="transition-all duration-200 ease-in"
@@ -122,7 +115,6 @@ const toggleFaq = (index) => {
               </transition>
             </div>
 
-            <!-- دکمه فلش با استفاده از آیکن project arrow.svg -->
             <span
               class="flex items-center justify-center w-8 h-8 rounded-lg bg-[#F3E8FF] text-primary shrink-0 transition-transform duration-300"
               :class="{ 'rotate-180': openFaq === idx }"

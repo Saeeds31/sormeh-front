@@ -1,4 +1,3 @@
-<!-- app/components/cart/Sidebar.vue -->
 <template>
   <Transition name="overlay">
     <div
@@ -27,7 +26,6 @@
             :key="item.id || item.variant_id"
             class="border rounded-inner p-3 space-y-3"
           >
-            <!-- ردیف بالای کارت: تصویر، مشخصات، دکمه‌های تعداد و حذف -->
             <div class="flex gap-3">
               <SharedAppImage
                 :src="resolveImage(item.image)"
@@ -66,11 +64,9 @@
               </div>
             </div>
 
-            <!-- ردیف پایین: قیمت‌ها ستونی و دکمه‌های تعداد روبه‌روی آن -->
             <div
               class="flex items-center justify-between border-t border-purple-900/30 pt-2.5"
             >
-              <!-- دکمه‌های کنترل تعداد روبه‌روی قیمت‌ها -->
               <div class="flex items-center gap-2">
                 <button
                   @click="decreaseQuantity(item)"
@@ -86,7 +82,6 @@
                   <Plus :size="14" />
                 </button>
               </div>
-              <!-- قیمت‌ها به صورت ستونی (Column) -->
               <div class="flex flex-col items-start gap-1">
                 <p class="text-secondary font-bold text-sm sm:text-base">
                   {{

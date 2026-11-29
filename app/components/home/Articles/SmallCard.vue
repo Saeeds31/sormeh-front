@@ -1,4 +1,3 @@
-<!-- app/components/home/SmallCard.vue -->
 <template>
   <NuxtLink
     v-if="smallcard"
@@ -6,12 +5,10 @@
     class="bg-white rounded-2xl border border-gray-100 p-3 flex items-center justify-between gap-3 shadow-[0_2px_10px_rgba(0,0,0,0.02)] hover:shadow-md transition-shadow shrink-0 w-full"
     dir="rtl"
   >
-    <!-- متن و متادیتا در سمت راست -->
     <div
       class="flex-1 flex flex-col justify-between h-full py-0.5 text-right min-w-0"
     >
       <div class="flex items-center gap-2 text-xs text-gray-400">
-        <!-- نویسنده -->
         <div class="flex items-center gap-1">
           <div
             class="w-4 h-4 rounded-full overflow-hidden bg-purple-50 flex items-center justify-center shrink-0 ring-1 ring-purple-100"
@@ -47,7 +44,6 @@
         >
       </div>
 
-      <!-- عنوان مقاله -->
       <h4
         class="text-xs font-bold text-gray-800 line-clamp-1 mt-1.5 hover:text-purple-700 transition-colors"
       >
@@ -55,7 +51,6 @@
       </h4>
     </div>
 
-    <!-- تصویر مقاله از API در سمت چپ -->
     <div class="w-20 h-16 rounded-xl overflow-hidden bg-gray-50 shrink-0">
       <SharedAppImage
         :src="cardImage"

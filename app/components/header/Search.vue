@@ -1,4 +1,3 @@
-<!-- app/components/header/Search.vue -->
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, computed, watch } from "vue";
 import { useApi } from "~/composables/api/useApi";
@@ -10,12 +9,10 @@ const results = ref<any[]>([]);
 const loading = ref(false);
 const searched = ref(false);
 
-// --- UI ---
 const open = ref(false);
 const selectedCategory = ref<any>(null);
 const dropdownRef = ref<HTMLElement | null>(null);
 
-// --- Categories ---
 const categories = ref<any[]>([{ id: 0, title: "همه دسته‌ها" }]);
 
 const toggleDropdown = () => (open.value = !open.value);
@@ -43,7 +40,6 @@ const fetchCategories = async () => {
   }
 };
 
-// --- شرط مجاز بودن سرچ ---
 const canSearch = computed(() => {
   const hasQuery = !!query.value.trim();
   const hasCategory = selectedCategory.value && selectedCategory.value.id !== 0;
@@ -51,7 +47,6 @@ const canSearch = computed(() => {
   return hasQuery || hasCategory;
 });
 
-// --- Search ---
 const router = useRouter();
 const handleSearch = async () => {
   let url = `/products`;
@@ -62,7 +57,6 @@ const handleSearch = async () => {
   }
   router.push(url);
 };
-// --- Live Suggestions (پیشنهادهای زنده هنگام تایپ) ---
 let searchTimeout: ReturnType<typeof setTimeout> | null = null;
 let requestId = 0;
 
@@ -91,7 +85,6 @@ watch(query, (newVal) => {
 
       const res = await getProducts(params);
 
-      // پاسخ پگی‌ناتور: { success, message, data: { data: [...], total, ... } }
       if (currentRequest !== requestId) return;
 
       results.value = res?.data?.data || [];
@@ -107,7 +100,6 @@ watch(query, (newVal) => {
   }, 350);
 });
 
-// --- بستن دراپ‌داون با کلیک بیرون ---
 const handleClickOutside = (event: MouseEvent) => {
   if (dropdownRef.value && !dropdownRef.value.contains(event.target as Node)) {
     open.value = false;
@@ -138,7 +130,6 @@ function offResult() {
       <div
         class="flex items-center bg-gray-100 rounded-xl overflow-hidden h-12"
       >
-        <!-- Input -->
         <input
           @keyup.enter="handleSearch"
           v-model="query"
@@ -247,6 +238,7 @@ function offResult() {
       >
         X
       </button>
+
       <NuxtLink
         v-for="item in results"
         @click="offResult()"
@@ -254,21 +246,18 @@ function offResult() {
         :to="`/product/${item.id}`"
         class="border hover:shadow-md rounded-lg cursor-pointer p-2 flex flex-col items-center transition-all duration-200 group bg-white"
       >
-        <!-- تصویر محصول -->
         <img
           :src="$getImageUrl(item.main_image)"
           :alt="item.title || item.name"
           class="w-16 h-16 md:w-20 md:h-20 object-cover rounded group-hover:scale-105 transition-transform"
         />
 
-        <!-- عنوان -->
         <span
           class="text-xs mt-2 text-center font-medium line-clamp-2 text-gray-700"
         >
           {{ item.title || item.name }}
         </span>
 
-        <!-- قیمت -->
         <span class="text-xs md:text-sm font-bold mt-1 text-green-600">
           {{ item.price ? Number(item.price).toLocaleString() : "ناموجود" }}
           تومان
@@ -276,7 +265,6 @@ function offResult() {
       </NuxtLink>
     </div>
 
-    <!-- پیام یافت نشد -->
     <p
       v-else-if="searched && !loading && query && results.length === 0"
       class="absolute top-full right-0 w-full mt-2 z-50 bg-white border rounded-xl shadow text-center py-4 text-sm text-gray-500"

@@ -46,7 +46,6 @@
           class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm resize-y focus:outline-none focus:ring-2 focus:ring-blue-500"
         ></textarea>
       </div>
-      <!-- بخش آپلود تصاویر (مطابق تصویر ارسالی) -->
       <div>
         <span class="block text-sm font-medium text-gray-700 mb-1 text-right">
           تصاویر:
@@ -57,7 +56,6 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-3">
-          <!-- پیش‌نمایش تصاویر انتخاب‌شده -->
           <div
             v-for="(preview, index) in imagePreviews"
             :key="preview"
@@ -91,7 +89,6 @@
             </button>
           </div>
 
-          <!-- دکمه انتخاب یک یا چند تصویر -->
           <label
             class="w-20 h-20 rounded-xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-gray-400 hover:border-[#4B3073] hover:text-[#4B3073] cursor-pointer transition-colors bg-gray-50"
           >
@@ -147,6 +144,9 @@ import { ref, computed } from "vue";
 import { useAuth } from "~/composables/useAuth";
 import { toast } from "vue3-toastify";
 import { useApi } from "@/composables/api/useApi";
+import { useProductStore } from "~/store/product.js";
+const productStore = useProductStore();
+
 const route = useRoute();
 const { loginModal } = useAuth();
 
@@ -270,7 +270,18 @@ const submitComment = async () => {
       fd.append("rating", formData.value.rating);
       fd.append("content", formData.value.text);
       fd.append("parent_id", "");
-      await postProductComment(route.params.id, fd);
+      // let id = productStore.product[route.params.id]
+      //   ? productStore.product[route.params.id].product.id
+      //   : route.params.id;
+      const id = productStore.product[route.params.id]?.product?.id;
+
+      if (!id) {
+        toast.error(
+          "اطلاعات محصول هنوز در دسترس نیست؛ لطفاً دوباره تلاش کنید.",
+        );
+        return;
+      }
+      await postProductComment(id, fd);
 
       if (selectedFiles.value.length > 0) {
         const photoData = new FormData();

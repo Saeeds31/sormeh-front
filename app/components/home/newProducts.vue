@@ -1,4 +1,3 @@
-<!-- app/components/home/newProducts.vue -->
 <template>
   <section class="bg-[#f2eff9] md:bg-transparent py-10 pb-5">
     <div class="container mx-auto">

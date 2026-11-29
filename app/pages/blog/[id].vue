@@ -197,7 +197,12 @@
 
         <!-- Comments Section -->
         <div class="pt-6 border-t">
-          <blogTabsComment />
+          <BlogTabsComment
+            :key="article.id"
+            :article-id="article.id"
+            :comments="article.comments ?? []"
+            @submitted="refresh()"
+          />
         </div>
       </article>
 
@@ -267,48 +272,39 @@ import { toast } from "vue3-toastify";
 
 const route = useRoute();
 const { $getImageUrl } = useNuxtApp();
-const { getBlogs } = useApi();
+const { getBlogs, getBlogDetail } = useApi();
 
 const settingStore = useSettingStore();
 const { settings } = storeToRefs(settingStore);
 
-const allArticlesList = ref([]);
+const articleKey = computed(() => `blog-detail-${route.params.id}`);
+
 const {
   pending,
   error,
   data: article,
   refresh,
-} = await useAsyncData(`blog-${route.params.id}`, async () => {
-  const param = String(route.params.id);
+} = await useAsyncData(articleKey, async () => {
+  const res = await getBlogDetail(String(route.params.id));
 
-  try {
-    const listRes = await getBlogs({ page: 1 });
-
-    const rawList = Array.isArray(listRes?.data?.data)
-      ? listRes.data.data
-      : Array.isArray(listRes?.data)
-        ? listRes.data
-        : Array.isArray(listRes)
-          ? listRes
-          : [];
-
-    allArticlesList.value = rawList;
-
-    const matchedArticle = allArticlesList.value.find((item) => {
-      if (item.slug && String(item.slug) === param) {
-        return true;
-      }
-
-      return String(item.id) === param;
-    });
-
-    return matchedArticle || null;
-  } catch (e) {
-    console.error("Fetch blog list error:", e);
-    allArticlesList.value = [];
-    return null;
+  // برای پاسخ‌هایی به شکل { data: { article } }، { data: article } یا خود مقاله
+  const detail = res?.data?.article ?? res?.data ?? res;
+  if (!detail?.title) {
+    throw new Error("اطلاعات مقاله در پاسخ جزئیات پیدا نشد");
   }
+  return detail;
 });
+
+// این فهرست فقط برای سایدبار است، نه برای پیدا کردن مقالهٔ اصلی
+const { data: allArticlesList } = await useAsyncData(
+  "blog-sidebar-page-1",
+  async () => {
+    const res = await getBlogs({ page: 1 });
+    const list = res?.data?.data ?? res?.data ?? res;
+    return Array.isArray(list) ? list : [];
+  },
+  { default: () => [] },
+);
 
 const articleBody = computed(() => {
   return article.value?.description || article.value?.content || "";

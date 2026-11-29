@@ -1,4 +1,3 @@
-<!-- app/components/panel/UserSidebar.vue -->
 <template>
   <div class="card md:bg-gray-100 md:p-6 rounded-xl text-center">
     <div class="w-fit mx-auto flex items-center gap-2 pb-4">
@@ -139,7 +138,22 @@ const route = useRoute();
 const router = useRouter();
 const { getWallet } = useApi();
 const { $api, $getImageUrl } = useNuxtApp();
-const clubPoints = ref(null);
+const { data: clubPoints } = await useAsyncData(
+  "panel-club-points",
+  async () => {
+    if (!localStorage.getItem("auth-token")) return null;
+
+    const response = await $api.get("/front/club/summary");
+    const summary = response?.data ?? response;
+
+    return summary?.total_points ?? null;
+  },
+  {
+    server: false,
+    lazy: true,
+    default: () => null,
+  },
+);
 
 const clubTierIcon = computed(() => {
   if (clubPoints.value === null) return "";
@@ -196,26 +210,36 @@ const formatPrice = (value) => {
 
 const pendingScroll = ref(false);
 
-const userProfile = computed(() => {
-  if (process.client) {
-    const userData = localStorage.getItem("user");
-    if (userData) {
-      try {
-        return JSON.parse(userData);
-      } catch (error) {
-        console.error("❌ Failed to parse user data from localStorage:", error);
-        return null;
-      }
-    }
+// const userProfile = computed(() => {
+//   if (process.client) {
+//     const userData = localStorage.getItem("user");
+//     if (userData) {
+//       try {
+//         return JSON.parse(userData);
+//       } catch (error) {
+//         console.error("❌ Failed to parse user data from localStorage:", error);
+//         return null;
+//       }
+//     }
+//   }
+//   return null;
+// });
+const userProfile = useState("panel-user-profile", () => null);
+
+onMounted(() => {
+  try {
+    userProfile.value = localStorage.getItem("auth-token")
+      ? JSON.parse(localStorage.getItem("user") || "null")
+      : null;
+  } catch {
+    userProfile.value = null;
   }
-  return null;
 });
 
 const userAvatarUrl = computed(() => {
   const avatar = userProfile.value?.avatar;
   if (!avatar) return "";
 
-  // مسیر کامل را دست‌نخورده نگه می‌داریم؛ مسیر نسبی را به URL تصویر تبدیل می‌کنیم.
   return /^https?:\/\//i.test(avatar) ? avatar : $getImageUrl(avatar);
 });
 
@@ -250,7 +274,6 @@ const handleMenuClick = (to, event) => {
     return;
   }
 
-  // رفتار قبلی برای نمونه‌هایی که خارج از منوی موبایل رندر می‌شوند
   if (process.client && window.innerWidth < 768) {
     if (route.path === to) {
       scrollDown();

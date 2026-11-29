@@ -10,7 +10,6 @@
         <div>
           <label class="block text-sm font-medium mb-1">تصویر رسید *</label>
 
-          <!-- منطقه آپلود فایل -->
           <div
             class="relative border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-yellow-500 transition-colors cursor-pointer"
             @click="$refs.fileInput.click()"
@@ -25,7 +24,6 @@
               class="hidden"
             />
 
-            <!-- آیکون آپلود -->
             <div v-if="!selectedFile" class="space-y-2">
               <svg
                 class="w-12 h-12 mx-auto text-gray-400"
@@ -50,7 +48,6 @@
               </p>
             </div>
 
-            <!-- نمایش فایل انتخاب شده -->
             <div v-else class="space-y-2">
               <svg
                 class="w-12 h-12 mx-auto text-green-500"
@@ -152,14 +149,12 @@ const handleFileSelect = (event) => {
 };
 
 const validateAndSetFile = (file) => {
-  // اعتبارسنجی حجم (حداکثر ۲ مگابایت)
   if (file.size > 2 * 1024 * 1024) {
     toast.error("حجم فایل باید کمتر از ۲ مگابایت باشد");
     fileInput.value.value = "";
     return;
   }
 
-  // اعتبارسنجی نوع فایل
   const validTypes = ["image/jpeg", "image/png", "image/jpg", "image/webp"];
   if (!validTypes.includes(file.type)) {
     toast.error("فایل باید تصویر با فرمت JPEG، PNG یا WebP باشد");

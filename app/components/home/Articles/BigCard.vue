@@ -1,10 +1,8 @@
-<!-- app/components/home/Articles/BigCard.vue -->
 <template>
   <div
     v-if="card"
     class="bg-accent-fade rounded-2xl overflow-hidden shadow-hover transition-all duration-300 hover:shadow-xl hover:-translate-y-1 border border-gray-100/60"
   >
-    <!-- کانتینر تصویر بهینه با پشتیبانی WebP -->
     <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
       <SharedAppImage
         v-if="card.image"
@@ -35,7 +33,6 @@
       </div>
     </div>
 
-    <!-- محتوای متنی کارت -->
     <div class="px-3 md:px-6 py-4">
       <div class="mb-3 flex items-center gap-3 text-xs text-gray-600">
         <!-- نویسنده (آواتار یا آیکون کاربر + نام) -->
@@ -66,7 +63,6 @@
           {{ formatDate(card.created_at) }}
         </span>
 
-        <!-- تعداد نظرات -->
         <span class="inline-flex items-center gap-1 whitespace-nowrap shrink-0">
           <IconChat class="w-4 h-4" />
           {{ commentsCount }} نظر
@@ -84,6 +80,7 @@
       </p>
 
       <!-- پایین کارت -->
+
       <div
         class="flex items-center justify-between pt-2 border-t border-gray-100"
       >

@@ -1,4 +1,3 @@
-<!-- app/components/home/HomeTestimonials.vue -->
 <script setup>
 import { ref } from "vue";
 
@@ -94,7 +93,6 @@ const testimonials = ref([
             </span>
           </div>
 
-          <!-- متن نظر -->
           <p
             class="text-xs lg:text-[13px] text-gray-700 leading-7 text-justify font-normal flex-1 mb-6"
           >

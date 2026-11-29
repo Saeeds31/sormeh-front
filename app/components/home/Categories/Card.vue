@@ -1,4 +1,3 @@
-<!-- app/components/home/Categories/Card.vue -->
 <template>
   <NuxtLink
     :to="item.slug ? `/products?category=${item.slug}` : '/products'"

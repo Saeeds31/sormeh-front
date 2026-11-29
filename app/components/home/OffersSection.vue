@@ -1,4 +1,3 @@
-<!-- app/components/home/OffersSection.vue -->
 <template>
   <section
     v-if="new_products && new_products.length"

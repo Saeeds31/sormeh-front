@@ -4,7 +4,6 @@
   >
     <div class="flex-1">
       <div class="flex flex-col justify-between items-start gap-2 mb-2">
-        <!-- Name + Date -->
         <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
           <h3 class="text-sm sm:text-base font-bold">
             {{ comment.user?.full_name || "کاربر سایت" }}
@@ -14,7 +13,6 @@
           }}</span>
         </div>
 
-        <!-- Stars -->
         <div v-if="comment.rating" class="flex gap-1">
           <IconStarFull
             class="w-[16px]"
@@ -24,7 +22,6 @@
         </div>
       </div>
 
-      <!-- Comment Text -->
       <p class="text-sm sm:text-base text-gray-700 leading-relaxed mb-3 m-0">
         {{ comment.content }}
       </p>
@@ -64,7 +61,6 @@
     </div>
   </div>
 
-  <!-- Replies -->
   <div
     v-if="comment.replies?.length"
     class="mr-2 sm:mr-10 mt-3 space-y-3 border-r sm:border-none pr-3 sm:pr-0 bg-green-100 rounded-xl"

@@ -1,4 +1,3 @@
-<!-- app/components/cart/ModalAdderss.vue -->
 <!-- <template>
   <div
     v-if="show"
@@ -704,7 +703,6 @@ async function saveAddress() {
 }
 </style> -->
 
-<!-- app/components/cart/ModalAdderss.vue -->
 <template>
   <div
     v-if="show"
@@ -715,7 +713,6 @@ async function saveAddress() {
     <div
       class="h-full min-h-0 md:h-auto md:max-h-[88vh] bg-white md:rounded-2xl w-full max-w-2xl flex flex-col relative overflow-hidden shadow-2xl"
     >
-      <!-- پروگرس بار بالای مودال -->
       <div
         v-if="isSaving"
         class="absolute top-0 left-0 right-0 h-1 bg-gray-200 z-20"
@@ -726,12 +723,10 @@ async function saveAddress() {
         ></div>
       </div>
 
-      <!-- هدر مودال -->
       <div
         class="flex-shrink-0 px-5 py-3.5 border-b border-gray-100 flex items-center justify-between bg-white"
       >
         <!-- در موبایل: فقط دکمه هدر -->
-        <!-- اگر در صفحه انتخاب استان هستیم (mobileStep === 1) و در حال ویرایشیم، فلش ما را برمی‌گرداند به صفحه مشخصات (mobileStep = 2) -->
         <button
           v-if="isMobile && editAddress && mobileStep === 1"
           type="button"
@@ -755,7 +750,6 @@ async function saveAddress() {
           </svg>
         </button>
 
-        <!-- در غیر این صورت (در صفحه اصلی ویرایش یا ثبت اولیه)، دکمه خروج/بستن کل مودال است -->
         <button
           v-else
           type="button"
@@ -763,7 +757,6 @@ async function saveAddress() {
           class="p-1 text-gray-700 md:text-gray-400 md:hover:text-gray-700 rounded-lg transition"
           aria-label="بستن"
         >
-          <!-- در موبایل فلش خروج، در دسکتاپ ضربدر -->
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -798,11 +791,9 @@ async function saveAddress() {
           </span>
         </h2>
 
-        <!-- خالی جهت بالانس و وسط‌چین ماندن عنوان هدر -->
         <div class="w-5"></div>
       </div>
 
-      <!-- بدنه فرم -->
       <div
         class="flex-1 min-h-0 overflow-y-auto px-5 py-5 custom-scroll overscroll-y-contain"
       >
@@ -812,12 +803,11 @@ async function saveAddress() {
           class="flex flex-col gap-4"
           :class="{ 'opacity-60 pointer-events-none': isSaving }"
         >
-          <!-- ================= بخش ۱: استان و شهر (استپ ۱ در موبایل / ردیف ۱ در دسکتاپ) ================= -->
+          <!--  بخش ۱: استان و شهر (استپ ۱ در موبایل / ردیف ۱ در دسکتاپ) -->
           <div
             v-show="!isMobile || mobileStep === 1"
             class="grid grid-cols-1 md:grid-cols-2 gap-4 md:!grid"
           >
-            <!-- استان -->
             <div class="flex flex-col gap-1.5 relative" ref="provinceBox">
               <label for="province" class="font-medium text-xs text-gray-700">
                 استان <span class="text-red-500">*</span>
@@ -880,7 +870,6 @@ async function saveAddress() {
               </span>
             </div>
 
-            <!-- شهر -->
             <div class="flex flex-col gap-1.5 relative" ref="cityBox">
               <label for="city" class="font-medium text-xs text-gray-700">
                 شهر <span class="text-red-500">*</span>
@@ -969,12 +958,11 @@ async function saveAddress() {
             </div>
           </div>
 
-          <!-- ================= بخش ۲: جزئیات آدرس و گیرنده (استپ ۲ در موبایل / همراه با بخش ۱ در دسکتاپ) ================= -->
+          <!--  بخش ۲: جزئیات آدرس و گیرنده (استپ ۲ در موبایل / همراه با بخش ۱ در دسکتاپ)  -->
           <div
             v-show="!isMobile || mobileStep === 2"
             class="flex flex-col gap-4 md:!flex"
           >
-            <!-- نمایش خلاصه استان و شهر در موبایل (هنگام حضور در استپ ۲) -->
             <div
               class="md:hidden flex items-center justify-between p-3 bg-purple-50/50 border border-purple-100 rounded-xl text-xs"
             >
@@ -993,7 +981,6 @@ async function saveAddress() {
               </button>
             </div>
 
-            <!-- آدرس کامل پستی -->
             <div class="flex flex-col gap-1.5">
               <label
                 for="address_line"
@@ -1023,9 +1010,7 @@ async function saveAddress() {
               </span>
             </div>
 
-            <!-- ردیف کدپستی و تلفن همراه در دسکتاپ (۲ ستونه) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <!-- کد پستی -->
               <div class="flex flex-col gap-1.5">
                 <label for="postal" class="font-medium text-xs text-gray-700">
                   کد پستی
@@ -1054,7 +1039,6 @@ async function saveAddress() {
                 </span>
               </div>
 
-              <!-- شماره همراه -->
               <div class="flex flex-col gap-1.5">
                 <label class="font-medium text-xs text-gray-700">
                   شماره موبایل تحویل‌گیرنده <span class="text-red-500">*</span>
@@ -1138,7 +1122,6 @@ async function saveAddress() {
 
       <!-- فوتر فیکس مودال -->
       <div class="flex-shrink-0 px-5 py-3.5 border-t border-gray-100 bg-white">
-        <!-- در موبایل اگر استپ ۱ است: فقط دکمه ادامه به مرحله بعد -->
         <button
           v-if="isMobile && mobileStep === 1"
           type="button"

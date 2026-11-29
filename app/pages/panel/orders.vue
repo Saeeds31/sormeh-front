@@ -217,7 +217,7 @@ function getStatusColor(status) {
           <!-- سمت راست: نشان وضعیت + رزرو -->
           <div class="flex items-center gap-2">
             <div
-              class="inline-flex items-center gap-1.5 md:px-4 px-2 py-2 rounded-lg text-xs font-semibold border"
+              class="inline-flex items-center gap-1.5 md:px-4 px-1.5 py-2 rounded-lg sm:text-xs text-[10px] font-semibold border"
               :class="getStatusBadgeClass(order.status)"
             >
               <component

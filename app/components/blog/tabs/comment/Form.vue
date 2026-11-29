@@ -4,9 +4,7 @@
     <h3 class="text-lg font-bold mb-4 m-0">نظر خود را بنویسید</h3>
 
     <form @submit.prevent="submitComment" class="space-y-4">
-      <!-- نام + ایمیل -->
       <div class="w-full flex flex-col md:flex-row gap-3">
-        <!-- نام -->
         <div class="w-full md:w-[30%]">
           <label class="block text-sm font-medium mb-2">
             نام و نام خانوادگی
@@ -20,18 +18,6 @@
           />
         </div>
 
-        <!-- ایمیل -->
-        <div class="w-full md:w-[30%]">
-          <label class="block text-sm font-medium mb-2"> ایمیل </label>
-          <input
-            v-model="formData.email"
-            type="email"
-            placeholder="example@email.com"
-            required
-            class="w-full px-4 py-2.5 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
-          />
-        </div>
-        <!-- شماره تماس -->
         <div class="w-full md:w-[30%]">
           <label class="block text-sm font-medium mb-2"> شماره تماس </label>
           <input
@@ -44,7 +30,6 @@
         </div>
       </div>
 
-      <!-- متن نظر -->
       <div>
         <label class="block text-sm font-medium mb-2"> نظر شما </label>
         <textarea
@@ -56,7 +41,6 @@
         ></textarea>
       </div>
 
-      <!-- دکمه‌ها -->
       <div class="flex flex-col sm:flex-row gap-3 pt-2">
         <button
           type="submit"
@@ -79,45 +63,72 @@
 </template>
 <script setup>
 import { ref, computed } from "vue";
+import { toast } from "vue3-toastify";
+import { useApi } from "@/composables/api/useApi";
 
-const emit = defineEmits(["submit"]);
-
-const formData = ref({
-  name: "",
-  email: "",
-  phone: "",
-  text: "",
+const props = defineProps({
+  articleId: { type: Number, required: true },
 });
 
-const isFormValid = computed(() => {
-  return (
+const emit = defineEmits(["submitted"]);
+const { postArticleComment } = useApi();
+
+const emptyForm = () => ({ name: "", phone: "", text: "" });
+const formData = ref(emptyForm());
+const sending = ref(false);
+
+const isFormValid = computed(() =>
+  Boolean(
     formData.value.name.trim() &&
-    formData.value.email.trim() &&
     formData.value.phone.trim() &&
-    formData.value.text.trim()
-  );
-});
-
-const submitComment = () => {
-  if (!isFormValid.value) return;
-
-  emit("submit", {
-    name: formData.value.name,
-    email: formData.value.email,
-    phone: formData.value.phone,
-    text: formData.value.text,
-    date: "الان",
-  });
-
-  resetForm();
-};
+    formData.value.text.trim(),
+  ),
+);
 
 const resetForm = () => {
-  formData.value = {
-    name: "",
-    email: "",
-    phone: "",
-    text: "",
-  };
+  formData.value = emptyForm();
+};
+
+const submitComment = async () => {
+  if (sending.value || !isFormValid.value) return;
+
+  if (!Number.isInteger(props.articleId) || props.articleId <= 0) {
+    toast.error("شناسهٔ مقاله مشخص نیست؛ نظری ارسال نشد.");
+    return;
+  }
+
+  sending.value = true;
+
+  try {
+    const payload = new FormData();
+    payload.append("content", formData.value.text.trim());
+    // نام این دو فیلد برای API مقاله هنوز تأیید نشده:
+    payload.append("name", formData.value.name.trim());
+    payload.append("phone", formData.value.phone.trim());
+
+    const result = await postArticleComment(props.articleId, payload);
+
+    if (!result?.comment?.id) {
+      toast.warning("ثبت نظر تأیید نشد؛ متن شما حفظ شد.");
+      return;
+    }
+
+    toast.success(result.message?.trim() || "نظر شما ثبت شد.");
+    resetForm();
+    emit("submitted");
+  } catch (error) {
+    const status = error.response?.status;
+    const messages = {
+      401: "برای ثبت نظر ابتدا وارد حساب کاربری شوید.",
+      403: "اجازهٔ ثبت نظر برای این درخواست وجود ندارد.",
+      404: "مسیر ثبت دیدگاه یا مقاله پیدا نشد.",
+      405: "این مسیر درخواست ثبت نظر را نمی‌پذیرد.",
+      422: "اطلاعات فرم با فیلدهای مورد انتظار سرور مطابقت ندارد.",
+    };
+
+    toast.error(messages[status] ?? "ثبت نظر تأیید نشد؛ متن شما حفظ شد.");
+  } finally {
+    sending.value = false;
+  }
 };
 </script>

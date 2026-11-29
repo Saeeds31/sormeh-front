@@ -1,4 +1,3 @@
-<!-- app/components/home/VotedRestockSection.vue -->
 <template>
   <section
     v-if="products && products.length"

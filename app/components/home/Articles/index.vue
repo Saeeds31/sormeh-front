@@ -94,21 +94,18 @@ const onSwiperInit = (swiper) => {
   mobileSwiperInstance.value = swiper;
 };
 
-// در چیدمان RTL، دکمه قبلی به اسلاید بعدی می‌رود.
 const onSwiperPrev = () => {
   if (mobileSwiperInstance.value && !mobileSwiperInstance.value.destroyed) {
     mobileSwiperInstance.value.slideNext();
   }
 };
 
-// در چیدمان RTL، دکمه بعدی به اسلاید قبلی می‌رود.
 const onSwiperNext = () => {
   if (mobileSwiperInstance.value && !mobileSwiperInstance.value.destroyed) {
     mobileSwiperInstance.value.slidePrev();
   }
 };
 
-// اگر بیش از دو مقاله باشد، مقاله‌های بعدی در ستون سوم دسکتاپ قرار می‌گیرند.
 const sideArticles = computed(() => {
   return props.list.length > 2 ? props.list.slice(2) : props.list;
 });

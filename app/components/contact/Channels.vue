@@ -1,9 +1,6 @@
-<!-- app/components/contact/Channels.vue -->
 <template>
   <section class="flex w-full flex-col py-4" dir="rtl">
-    <!-- سربرگ -->
     <div class="relative mb-8 flex items-center justify-between">
-      <!-- عنوان در سمت راست -->
       <div class="relative z-10 bg-white pr-4">
         <h2
           class="flex items-center gap-2 text-lg md:text-base font-bold text-strong pl-2 lg:text-xl"
@@ -12,20 +9,16 @@
           راه های ارتباطی
         </h2>
       </div>
-      <!-- خط افقی -->
       <div
         class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gray-200"
       />
 
-      <!-- آیکون ستاره در سمت چپ -->
       <div class="relative z-10 bg-white pr-6 text-[#4a2e56]">
         <Frame />
       </div>
     </div>
 
-    <!-- کارت‌ها؛ ترتیب از راست به چپ: آدرس، بله، واتس‌اپ، اینستاگرام، شماره تماس -->
     <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-      <!-- ۵. شماره تماس (چپ‌ترین کارت) -->
       <div
         class="flex min-h-[190px] flex-col justify-between rounded-xl border border-gray-200 bg-white p-4"
       >
@@ -70,7 +63,6 @@
         </div>
       </div>
 
-      <!-- ۴. اینستاگرام -->
       <a
         :href="info.instagramUrl"
         target="_blank"
@@ -106,7 +98,6 @@
         </div>
       </a>
 
-      <!-- ۳. واتس‌اپ -->
       <a
         :href="info.whatsappUrl"
         target="_blank"
@@ -141,7 +132,6 @@
           </span>
         </div>
       </a>
-      <!-- ۲. پیام‌رسان بله -->
       <a
         :href="info.baleUrl"
         target="_blank"
@@ -185,7 +175,6 @@
           </span>
         </div>
       </a>
-      <!-- ۱. آدرس (راست‌ترین کارت) -->
       <div
         class="flex min-h-[190px] flex-col justify-between rounded-xl border border-gray-200 bg-white p-4"
       >

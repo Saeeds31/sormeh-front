@@ -256,6 +256,7 @@ const toggleWishlist = async () => {
             class="text-left text-sm text-gray-600"
           >
             جمع:
+
             <strong class="text-gray-900">
               {{ formatPrice(totalPrice) }}
             </strong>

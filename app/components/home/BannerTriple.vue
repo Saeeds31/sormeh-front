@@ -1,4 +1,3 @@
-<!-- app/components/home/BannerTriple.vue -->
 <template>
   <section v-if="items && items.length" class="w-full container my-12 mb-8">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -33,7 +32,6 @@ const { $getImageUrl } = useNuxtApp();
 
 const resolveImage = (img) => {
   if (!img) return "";
-  // اگر عکس محلی SVG در پوشه public است (شروع با /)
   if (
     typeof img === "string" &&
     (img.startsWith("/") || img.startsWith("http"))

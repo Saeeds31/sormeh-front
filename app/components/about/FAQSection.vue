@@ -1,4 +1,3 @@
-<!-- app/components/about/FAQSection.vue -->
 <template>
   <section class="py-6 font-sans container">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
@@ -219,7 +218,6 @@ function validatePhone() {
     return false;
   }
 
-  // پشتیبانی از 09xxxxxxxxx، +989xxxxxxxxx و 00989xxxxxxxxx
   const iranianMobilePattern = /^(?:09\d{9}|\+989\d{9}|00989\d{9})$/;
 
   if (!iranianMobilePattern.test(phone)) {
