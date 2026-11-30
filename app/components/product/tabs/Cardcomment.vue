@@ -33,14 +33,25 @@
 import { ref, computed } from "vue";
 import CommentItem from "./CommentItem.vue";
 import { useApi } from "@/composables/api/useApi";
-let comments = ref(null);
+const comments = ref([]);
 const route = useRoute();
-const { getProductComments } = useApi();
+const { getBlogDetail } = useApi();
+
 try {
-  const response = await getProductComments(route.params.id);
-  comments.value = response;
+  const response = await getBlogDetail(route.params.id);
+  const articleComments = response?.data?.article?.comments ?? [];
+
+  comments.value = articleComments.map((item) => ({
+    ...item, // user.avatar برای CommentItem حفظ می‌شود
+    name: item.user?.full_name || "کاربر",
+    date: item.created_at
+      ? new Date(item.created_at).toLocaleDateString("fa-IR")
+      : "",
+    likes: item.likes ?? 0,
+    dislikes: item.dislikes ?? 0,
+  }));
 } catch (error) {
-  console.error("خطا در دریافت کامنت");
+  console.error("خطا در دریافت نظرات مقاله:", error);
 }
 
 const findComment = (commentId) => {

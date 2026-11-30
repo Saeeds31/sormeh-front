@@ -2,12 +2,17 @@
   <div
     class="flex flex-col sm:flex-row gap-4 p-5 rounded-xl hover:shadow-md transition-shadow"
   >
-    <figure class="flex-shrink-0 m-0 flex justify-center sm:block">
-      <SharedAppImage
-        :src="comment.avatar"
-        :alt="comment.name"
-        img-class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border"
+    <figure
+      class="mx-auto m-0 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-gray-100 sm:mx-0 sm:h-14 sm:w-14"
+    >
+      <img
+        v-if="avatarUrl && !avatarFailed"
+        :src="avatarUrl"
+        :alt="`عکس ${displayName}`"
+        class="h-full w-full object-cover"
+        @error="avatarFailed = true"
       />
+      <User v-else class="h-6 w-6 text-gray-500" aria-hidden="true" />
     </figure>
 
     <div class="flex-1">
@@ -23,7 +28,7 @@
       </div>
 
       <p class="text-sm sm:text-base leading-relaxed mb-3 m-0">
-        {{ comment.text }}
+        {{ comment.content ?? comment.text }}
       </p>
 
       <div
@@ -91,7 +96,8 @@
   </div>
 </template>
 <script setup>
-import { ref } from "vue";
+import { computed, ref, watch } from "vue";
+import { User } from "lucide-vue-next";
 
 const props = defineProps({
   comment: {
@@ -102,6 +108,28 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+});
+const { $getImageUrl } = useNuxtApp();
+const avatarFailed = ref(false);
+
+const displayName = computed(
+  () => props.comment.user?.full_name || props.comment.name || "کاربر",
+);
+
+const avatarUrl = computed(() => {
+  const avatar = (
+    props.comment.user?.avatar ||
+    props.comment.avatar ||
+    ""
+  ).trim();
+
+  if (!avatar) return "";
+
+  return /^https?:\/\//i.test(avatar) ? avatar : $getImageUrl(avatar);
+});
+
+watch(avatarUrl, () => {
+  avatarFailed.value = false;
 });
 
 const emit = defineEmits(["like", "dislike", "reply"]);

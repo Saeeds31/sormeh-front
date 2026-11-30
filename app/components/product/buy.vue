@@ -380,7 +380,7 @@ const toggleWishlist = async () => {
       </div>
 
       <!-- اگر ناموجود باشد در موبایل نمایش داده شود -->
-      <div v-if="!inStock">
+      <!-- <div v-if="!inStock">
         <div class="flex flex-wrap items-center gap-2">
           <span
             class="flex h-12 items-center rounded-xl bg-red-50 px-4 text-sm font-medium text-red-600"
@@ -393,7 +393,7 @@ const toggleWishlist = async () => {
             @request-updated="handleStockAlertUpdated"
           />
         </div>
-      </div>
+      </div> -->
 
       <!-- اطلاعات پایین: کد کالا و دسته‌بندی‌ها در موبایل -->
       <div
@@ -454,8 +454,30 @@ const toggleWishlist = async () => {
         </div>
       </div>
 
-      <!-- قیمت و دکمه خرید در یک ردیف -->
-      <div class="flex items-center bg-gray-100 p-3 justify-between gap-3">
+      <!-- محصول ناموجود: دکمه اطلاع‌رسانی در نوار ثابت موبایل -->
+      <div
+        v-if="!inStock"
+        class="flex items-center justify-between gap-2 bg-gray-100 p-3"
+      >
+        <StockAlertButton
+          class="min-w-0 flex-1 [&>button]:w-full [&>button]:h-auto [&>button]:min-h-11 [&>button]:px-2 [&>button]:py-1"
+          :product-id="productId"
+          :is-in-stock="inStock"
+          @request-updated="handleStockAlertUpdated"
+        />
+
+        <span
+          class="shrink-0 rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-600"
+        >
+          ناموجود
+        </span>
+      </div>
+
+      <!-- محصول موجود: همان ردیف قبلی قیمت و دکمه خرید -->
+      <div
+        v-else
+        class="flex items-center bg-gray-100 p-3 justify-between gap-3"
+      >
         <div v-if="inStock" class="flex-1 max-w-[220px]">
           <button
             type="button"

@@ -237,13 +237,13 @@ function getStatusColor(status) {
 
           <!-- سمت چپ: دکمه پرداخت مجدد (در صورت نیاز) و دکمه جزئیات بنفش -->
           <div class="flex items-center gap-2">
-            <button
+            <!-- <button
               v-if="['pending', 'failed', 'cancelled'].includes(order.status)"
               type="button"
               class="md:px-4 px-2 py-1.5 rounded-lg text-xs font-medium bg-white text-[#523e74] border border-[#d8d3e5] hover:bg-gray-50 transition-colors shadow-sm"
             >
               پرداخت مجدد
-            </button>
+            </button> -->
 
             <nuxt-link
               :to="`order/${order.id}`"
@@ -289,7 +289,7 @@ function getStatusColor(status) {
         <!-- لیست اقلام سفارش -->
         <div v-if="order.items && order.items.length" class="space-y-3 pt-1">
           <div
-            v-for="item in order.items"
+            v-for="item in visibleItems(order)"
             :key="item.id"
             class="flex items-center justify-between gap-4 py-3 border-b border-gray-300/70 last:border-b-0"
           >
@@ -331,16 +331,43 @@ function getStatusColor(status) {
               </span>
             </div>
           </div>
+          <!-- پایان ردیف محصول -->
+        </div>
+        <!-- پایان لیست محصولات -->
+
+        <div
+          v-if="
+            order.items?.length > itemPreviewLimit &&
+            !expandedOrderIds.has(order.id)
+          "
+          class="flex justify-center pt-1"
+        >
+          <button
+            type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-lg border border-[#d8d3e5] bg-white px-5 py-2.5 text-sm font-medium text-[var(--bg-secondary)] shadow-sm transition-colors hover:bg-[#F2EFF9] focus-visible:outline-2 focus-visible:outline-offset-2"
+            @click="expandedOrderIds.add(order.id)"
+          >
+            مشاهده بیشتر
+            <span class="text-xs">
+              ({{
+                (order.items.length - itemPreviewLimit).toLocaleString("fa-IR")
+              }}
+              محصول دیگر)
+            </span>
+            <ChevronRight class="h-4 w-4 rotate-90" aria-hidden="true" />
+          </button>
         </div>
       </div>
+      <!-- پایان کارت سفارش -->
     </div>
+    <!-- پایان لیست سفارش‌ها -->
   </div>
 </template>
 
 <script setup>
 import { useApi } from "@/composables/api/useApi";
 import { CheckCircle, Clock, AlertCircle, ChevronRight } from "lucide-vue-next";
-import { ref, computed } from "vue";
+import { ref, computed, watch } from "vue";
 
 const { $getImageUrl } = useNuxtApp();
 const { getOrders } = useApi();
@@ -401,6 +428,19 @@ const filteredOrders = computed(() => {
     return list.filter((o) => ["cancelled", "failed"].includes(o.status));
   }
   return list;
+});
+const itemPreviewLimit = 2;
+const expandedOrderIds = ref(new Set());
+
+function visibleItems(order) {
+  const items = order.items || [];
+  return expandedOrderIds.value.has(order.id)
+    ? items
+    : items.slice(0, itemPreviewLimit);
+}
+
+watch(activeTab, () => {
+  expandedOrderIds.value.clear();
 });
 
 // فرمت تاریخ و ساعت به صورت جلالی فارسی

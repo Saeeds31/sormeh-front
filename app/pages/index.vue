@@ -124,9 +124,38 @@ try {
 
 const home = computed(() => homeStore.home);
 
-const topDiscountedProducts = computed(
-  () => home.value?.top_discounted_products || [],
-);
+// const topDiscountedProducts = computed(
+//   () => home.value?.top_discounted_products || [],
+// );
+const topDiscountedProducts = computed(() => {
+  const offers = home.value?.top_discounted_products || [];
+  const trends = home.value?.is_trends || [];
+
+  // لیست و ترتیب پیشنهادهای خود API حفظ می‌شه.
+  const result = [...offers];
+  const seenIds = new Set(offers.map((product) => String(product.id)));
+
+  for (const product of trends) {
+    if (product?.id == null) continue;
+
+    const id = String(product.id);
+    if (seenIds.has(id)) continue;
+
+    // همان معیار تخفیف در کارت محصول موبایل و دسکتاپ
+    const originalPrice = Number(product.price);
+    const finalPrice = Number(
+      product.final_price ?? product.sale_price ?? product.price,
+    );
+
+    if (originalPrice > finalPrice) {
+      result.push(product);
+      seenIds.add(id);
+    }
+  }
+
+  return result;
+});
+
 const trendingProductIds = computed(() => {
   return (home.value?.is_trends || []).map((p) => p.id);
 });

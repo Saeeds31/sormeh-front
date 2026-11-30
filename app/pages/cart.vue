@@ -905,7 +905,7 @@ const goToShipping = () => {
         <h2 class="text-sm md:text-md mb-4 text-muted">
           سبد خرید شما خالی است
         </h2>
-        <NuxtLink to="/" class="btn px-6 py-2.5 text-sm rounded-xl"
+        <NuxtLink to="/products" class="btn px-6 py-2.5 text-sm rounded-xl"
           >مشاهده فروشگاه</NuxtLink
         >
       </div>

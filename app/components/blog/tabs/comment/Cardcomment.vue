@@ -37,13 +37,30 @@ const props = defineProps({
 });
 
 const comments = ref([]);
+function toApprovedComments(items) {
+  if (!Array.isArray(items)) return [];
+
+  return items
+    .filter((item) => Number(item.status) === 1)
+    .map((item) => ({
+      id: item.id,
+      text: item.content ?? item.text ?? "",
+      name: item.user?.full_name || item.name || "کاربر",
+      avatar: item.user?.avatar || item.avatar || "",
+
+      date: item.created_at
+        ? new Date(item.created_at).toLocaleDateString("fa-IR")
+        : "",
+      likes: item.likes ?? 0,
+      dislikes: item.dislikes ?? 0,
+      replies: toApprovedComments(item.replies),
+    }));
+}
+
 watch(
   () => props.comments,
   (items) => {
-    comments.value = items.map((item) => ({
-      ...item,
-      replies: (item.replies ?? []).map((reply) => ({ ...reply })),
-    }));
+    comments.value = toApprovedComments(items);
   },
   { immediate: true },
 );
