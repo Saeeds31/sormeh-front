@@ -171,10 +171,14 @@ const activeFilters = computed(() => {
     tags.push({ label: `جستجو: ${filters.value.search}`, key: "search" });
   if (filters.value.inStock) tags.push({ label: "فقط موجود", key: "inStock" });
   if (filters.value.categories.length > 0)
-    tags.push({
-      label: `دسته بندی (${filters.value.categories.length})`,
-      key: "categories",
+    filters.value.categories.forEach((cate) => {
+      tags.push({
+        label: findLabelCategory(cate),
+        id: cate,
+        key: "categories",
+      });
     });
+
   if (filters.value.priceRange[0] || filters.value.priceRange[1]) {
     tags.push({
       label: `قیمت: ${filters.value.priceRange[0]} تا ${filters.value.priceRange[1]}`,
@@ -184,12 +188,29 @@ const activeFilters = computed(() => {
 
   return tags;
 });
+function findLabelCategory(cate) {
+  console.log(cate);
 
+  return categories.value.find((category) => category.id == cate)?.title;
+}
+
+const categoryStoreComputed = computed(() => categoryStore.filters);
+
+const categories = computed(
+  () =>
+    categoryStoreComputed.value?.data?.categories ||
+    categoryStoreComputed.value?.categories ||
+    [],
+);
 // 3. متد حذف فیلتر
 async function removeFilter(filter) {
   if (filter.key === "search") filters.value.search = "";
   if (filter.key === "inStock") filters.value.inStock = false;
-  if (filter.key === "categories") filters.value.categories = [];
+  if (filter.key === "categories") {
+    filters.value.categories = filters.value.categories.filter(
+      (id) => id != filter.id,
+    );
+  }
   if (filter.key === "price") filters.value.priceRange = ["", ""];
 
   await applyFilters();
@@ -215,7 +236,7 @@ const filters = ref({
 
 // id → slug برای نوشتن در URL
 const selectedCategorySlugs = computed(() =>
-  filters.value.categories.map((id) => findCategory(id)?.slug).filter(Boolean),
+  filters.value.categories.map((id) => findCategory(id)?.id).filter(Boolean),
 );
 
 const sortBy = ref(route.query.sort_by || "newest");

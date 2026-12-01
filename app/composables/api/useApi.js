@@ -194,6 +194,22 @@ export const useApi = () => {
     });
     return res.data;
   };
+  const { $getImageUrl } = useNuxtApp();
+
+  function getShippingIconUrl(icon) {
+    if (!icon) return "";
+
+    if (typeof icon === "string" && /^https?:\/\//i.test(icon)) {
+      return icon;
+    }
+
+    if (typeof $getImageUrl === "function") {
+      return $getImageUrl(icon);
+    }
+
+    return typeof icon === "string" ? `/storage/${icon}` : "";
+  }
+
   const getOrder = async (id) => {
     const res = await $api.get(`/front/user/orders/${id}`);
     return res.data;
@@ -311,5 +327,7 @@ export const useApi = () => {
 
     getBlogDetail,
     postArticleComment,
+
+    getShippingIconUrl,
   };
 };

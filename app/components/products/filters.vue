@@ -81,22 +81,20 @@ watch(() => props.selectedCategories, (val) => {
       >
         <!-- دسته اصلی: اگر فرزند دارد فقط فلش و عنوان، اگر فرزند ندارد چک‌باکس -->
         <div class="flex justify-between items-center">
-          <span class="font-bold text-sm text-gray-800">
-            {{ cat.title }}
-          </span>
-
-          <!-- چک‌باکس فقط اگر فرزندی ندارد -->
-          <input
-            v-if="!hasChildren(cat)"
-            type="checkbox"
-            :value="cat.id"
-            v-model="localSelectedCategories"
-            class="ml-2 accent-green-600"
-          />
+          <div class="flex items-center gap-2">
+            <input
+              type="checkbox"
+              :value="cat.id"
+              v-model="localSelectedCategories"
+              class="ml-2 accent-green-600"
+            />
+            <span class="font-bold text-sm text-gray-800">
+              {{ cat.title }}
+            </span>
+          </div>
 
           <!-- فلش باز و بسته کردن اگر فرزند دارد -->
           <button
-            v-else
             type="button"
             class="p-1"
             :aria-expanded="isSubOpen(cat.id)"
@@ -124,20 +122,19 @@ watch(() => props.selectedCategories, (val) => {
           >
             <!-- زیرمجموعه سطح اول: اگر فرزند دارد فقط فلش، اگر فرزند ندارد چک‌باکس -->
             <div class="flex justify-between items-center">
-              <span class="text-sm font-medium text-gray-700">
-                {{ sub.title }}
-              </span>
-
-              <input
-                v-if="!hasChildren(sub)"
-                type="checkbox"
-                :value="sub.id"
-                v-model="localSelectedCategories"
-                class="ml-3 accent-green-600"
-              />
+              <div class="flex items-center">
+                <input
+                  type="checkbox"
+                  :value="sub.id"
+                  v-model="localSelectedCategories"
+                  class="ml-3 accent-green-600"
+                />
+                <span class="text-sm font-medium text-gray-700">
+                  {{ sub.title }}
+                </span>
+              </div>
 
               <button
-                v-else
                 type="button"
                 class="p-3"
                 :aria-expanded="isSubOpen(sub.id)"
@@ -161,16 +158,15 @@ watch(() => props.selectedCategories, (val) => {
               <label
                 v-for="child in getChildren(sub)"
                 :key="child.id"
-                class="flex justify-between items-center cursor-pointer text-sm text-muted hover:text-primary"
+                class="flex justify-start items-center cursor-pointer text-sm text-muted hover:text-primary"
               >
-                <span>{{ child.title }}</span>
-
                 <input
                   type="checkbox"
                   :value="child.id"
                   v-model="localSelectedCategories"
                   class="ml-6 accent-green-600"
                 />
+                <span>{{ child.title }}</span>
               </label>
             </div>
           </div>

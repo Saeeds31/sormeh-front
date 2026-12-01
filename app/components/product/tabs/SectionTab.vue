@@ -340,7 +340,7 @@ const submitComment = () => {
                     </span>
                     <button
                       type="button"
-                      class="relative z-20 text-gray-400 hover:text-red-500 transition-colors p-1 shrink-0"
+                      class="relative z-10 text-gray-400 hover:text-red-500 transition-colors p-1 shrink-0"
                       aria-label="علاقه‌مندی"
                     >
                       <svg

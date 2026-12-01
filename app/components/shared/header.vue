@@ -611,7 +611,7 @@ watch(isMenuOpen, (open) => {
   </header>
   <div
     v-if="!checkoutMode && !productMode"
-    class="md:hidden sticky top-0 z-50 bg-white max-md:py-2"
+    class="md:hidden sticky top-0 z-40 bg-white max-md:py-2"
   >
     <div class="container">
       <HeaderSearch class="headerSearchMobile" />

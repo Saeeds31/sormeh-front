@@ -1,3 +1,4 @@
+<!-- app/pages/payment/index.vue -->
 <template>
   <div class="container space-y-6 md:space-y-10 pb-28 md:pb-10" dir="rtl">
     <!-- هدر دسکتاپ -->
@@ -473,14 +474,20 @@
                     </p>
                   </div>
                   <div
-                    class="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center border border-gray-100 p-1"
+                    v-if="checkoutThumbnails.length"
+                    class="flex flex-wrap items-center gap-2"
                   >
-                    <img
-                      src="@/assets/images/shopping.png"
-                      class="w-full h-full object-contain"
-                      alt="ارسال"
-                      onerror="this.style.display = 'none'"
-                    />
+                    <div
+                      v-for="item in checkoutThumbnails"
+                      :key="item.key"
+                      class="w-12 h-12 shrink-0 overflow-hidden rounded-xl border border-gray-100 bg-gray-50 p-1"
+                    >
+                      <SharedAppImage
+                        :src="item.src"
+                        :alt="item.title"
+                        img-class="w-full h-full object-contain"
+                      />
+                    </div>
                   </div>
                 </div>
                 <div
@@ -623,8 +630,37 @@ definePageMeta({
   middleware: "auth",
 });
 
-const { getCheckoutSummary } = useApi();
-const { $api } = useNuxtApp();
+const { getCheckoutSummary, getCart } = useApi();
+const { $api, $getImageUrl } = useNuxtApp();
+
+const checkoutThumbnails = ref([]);
+
+const loadCheckoutThumbnails = async () => {
+  try {
+    const cart = await getCart();
+    console.log("[payment:cart]", {
+      keys: Object.keys(cart ?? {}),
+      itemCount: Array.isArray(cart?.items) ? cart.items.length : null,
+      firstItemKeys: Object.keys(cart?.items?.[0] ?? {}),
+      firstImage: cart?.items?.[0]?.image ?? null,
+    });
+
+    const items = Array.isArray(cart?.items) ? cart.items : [];
+
+    checkoutThumbnails.value = items
+      .filter((item) => typeof item?.image === "string" && item.image.trim())
+      .map((item) => {
+        const image = item.image.trim();
+        return {
+          key: item.id ?? item.variant_id,
+          title: item.title || "کالای سفارش",
+          src: image.startsWith("http") ? image : $getImageUrl(image),
+        };
+      });
+  } catch (error) {
+    console.warn("دریافت تصاویر سبد خرید انجام نشد:", error);
+  }
+};
 
 // 'online' | 'wallet' | 'card_transfer'
 const paymentMethod = ref("online");
@@ -788,6 +824,20 @@ onMounted(async () => {
           shippingInfo.value?.shipping_method_id
         ) {
           await fetchCheckoutSummary();
+          console.log("[payment:check]", {
+            hasSummary: Boolean(checkoutSummary.value),
+            hasShippingMethod: Boolean(checkoutSummary.value?.shipping_method),
+            localReservation: Boolean(selectedReservation.value?.order_id),
+            apiReservation: Boolean(checkoutSummary.value?.reservationOrder),
+          });
+
+          if (
+            checkoutSummary.value &&
+            !selectedReservation.value?.order_id &&
+            !checkoutSummary.value.reservationOrder
+          ) {
+            void loadCheckoutThumbnails();
+          }
         } else {
           toast.error(
             "اطلاعات آدرس و روش ارسال یافت نشد. لطفاً به مرحله قبل بازگردید.",

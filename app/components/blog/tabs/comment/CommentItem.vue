@@ -3,7 +3,7 @@
     class="flex flex-col sm:flex-row gap-4 p-5 rounded-xl hover:shadow-md transition-shadow"
   >
     <figure
-      class="mx-auto m-0 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-gray-100 sm:mx-0 sm:h-14 sm:w-14"
+      class="md:mx-auto m-0 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-gray-100 sm:mx-0 sm:h-14 sm:w-14"
     >
       <img
         v-if="avatarUrl && !avatarFailed"

@@ -21,7 +21,13 @@
       />
     </div>
 
-    <div v-if="comments.length === 0" class="text-center py-16">
+    <p v-if="!productId || loading" class="text-center py-8">
+      در حال دریافت نظرات محصول…
+    </p>
+    <p v-else-if="loadError" class="text-center py-8" role="alert">
+      {{ loadError }}
+    </p>
+    <div v-else-if="comments.length === 0" class="text-center py-16">
       <p class="text-base text-gray-500 m-0">
         هنوز نظری ثبت نشده است. اولین نفری باشید که نظر می‌دهد!
       </p>
@@ -30,29 +36,84 @@
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
+import { computed, ref, watch } from "vue";
 import CommentItem from "./CommentItem.vue";
 import { useApi } from "@/composables/api/useApi";
-const comments = ref([]);
+import { useProductStore } from "~/store/product.js";
+
 const route = useRoute();
-const { getBlogDetail } = useApi();
+const productStore = useProductStore();
+const { getProductComments } = useApi();
 
-try {
-  const response = await getBlogDetail(route.params.id);
-  const articleComments = response?.data?.article?.comments ?? [];
+const comments = ref([]);
+const loading = ref(false);
+const loadError = ref("");
 
-  comments.value = articleComments.map((item) => ({
-    ...item, // user.avatar برای CommentItem حفظ می‌شود
-    name: item.user?.full_name || "کاربر",
-    date: item.created_at
-      ? new Date(item.created_at).toLocaleDateString("fa-IR")
-      : "",
-    likes: item.likes ?? 0,
-    dislikes: item.dislikes ?? 0,
-  }));
-} catch (error) {
-  console.error("خطا در دریافت نظرات مقاله:", error);
+// دقیقاً همان شناسه‌ای که Form.vue برای ثبت نظر استفاده می‌کند
+const productId = computed(
+  () => productStore.product?.[route.params.id]?.product?.id,
+);
+
+function extractComments(response) {
+  // useApi قبلاً res.data را برگردانده است.
+  const body = response?.data ?? response;
+  const list = body?.comments ?? body;
+  const items = Array.isArray(list) ? list : list?.data;
+
+  if (!Array.isArray(items)) {
+    throw new Error("آرایهٔ نظرات در پاسخ API محصول پیدا نشد.");
+  }
+  return items;
 }
+
+function normalizeComments(items) {
+  return items
+    .filter((item) => item && Number(item.status) === 1)
+    .map((item) => ({
+      ...item,
+      name: item.user?.full_name || item.name || "کاربر",
+      avatar: item.user?.avatar || item.avatar || "",
+      text: item.content ?? item.text ?? "",
+      date: item.created_at
+        ? new Date(item.created_at).toLocaleDateString("fa-IR")
+        : "",
+      likes: item.likes ?? 0,
+      dislikes: item.dislikes ?? 0,
+      replies: Array.isArray(item.replies)
+        ? normalizeComments(item.replies)
+        : [],
+    }));
+}
+
+watch(
+  productId,
+  async (id, _, onCleanup) => {
+    let active = true;
+    onCleanup(() => {
+      active = false;
+    });
+
+    comments.value = [];
+    loadError.value = "";
+    loading.value = Boolean(id);
+    if (!id) return;
+
+    try {
+      const response = await getProductComments(id);
+      if (active) {
+        comments.value = normalizeComments(extractComments(response));
+      }
+    } catch (error) {
+      if (active) {
+        loadError.value = "دریافت نظرات محصول انجام نشد.";
+        console.error("خطا در دریافت نظرات محصول:", error);
+      }
+    } finally {
+      if (active) loading.value = false;
+    }
+  },
+  { immediate: true },
+);
 
 const findComment = (commentId) => {
   for (const comment of comments.value) {

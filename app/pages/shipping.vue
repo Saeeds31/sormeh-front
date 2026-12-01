@@ -15,7 +15,7 @@ const {
   loading: shippingLoading,
 } = useShipping();
 
-const { getOrder } = useApi();
+const { getOrder, getShippingIconUrl } = useApi();
 const showAddressModal = ref(false);
 const editingAddress = ref(null);
 const selectedAddress = ref(null);
@@ -637,7 +637,11 @@ async function handleNextStep() {
                 v-if="method.icon"
                 class="w-12 h-12 rounded-xl bg-gray-50 flex items-center justify-center p-1 border border-gray-100"
               >
-                <img :src="method.icon" alt="" class="w-8 h-8 object-contain" />
+                <img
+                  :src="getShippingIconUrl(method.icon)"
+                  alt="post"
+                  class="w-8 h-8 object-contain"
+                />
               </div>
 
               <input

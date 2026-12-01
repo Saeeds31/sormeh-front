@@ -109,7 +109,7 @@
             />
           </div>
 
-          <div class="flex flex-col gap-2">
+          <!-- <div class="flex flex-col gap-2">
             <label for="password" class="text-sm font-bold text-gray-700">
               رمز عبور
             </label>
@@ -138,7 +138,7 @@
               placeholder="تکرار رمز عبور جدید"
               class="min-h-12 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-base text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#533470] focus:ring-2 focus:ring-[#533470]/10"
             />
-          </div>
+          </div> -->
         </form>
         <footer
           class="shrink-0 border-t border-gray-200 bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-4"
