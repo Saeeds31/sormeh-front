@@ -189,19 +189,10 @@ const activeFilters = computed(() => {
   return tags;
 });
 function findLabelCategory(cate) {
-  console.log(cate);
-
   return categories.value.find((category) => category.id == cate)?.title;
 }
 
-const categoryStoreComputed = computed(() => categoryStore.filters);
-
-const categories = computed(
-  () =>
-    categoryStoreComputed.value?.data?.categories ||
-    categoryStoreComputed.value?.categories ||
-    [],
-);
+const categories = computed(() => categoryStore.allCategories);
 // 3. متد حذف فیلتر
 async function removeFilter(filter) {
   if (filter.key === "search") filters.value.search = "";

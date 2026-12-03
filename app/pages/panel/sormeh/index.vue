@@ -248,10 +248,19 @@
                 <div class="pt-4 text-left">
                   <button
                     @click="openBeautyModal"
-                    class="border border-[#533470] text-[#533470] hover:bg-[#533470] hover:text-white px-5 py-1.5 rounded-lg text-xs font-bold transition duration-200 cursor-pointer"
+                    class="px-5 py-1.5 rounded-lg text-xs font-bold transition duration-200 cursor-pointer"
+                    :class="
+                      isBeautyMissionDone
+                        ? 'border border-emerald-600 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                        : 'border border-[#533470] text-[#533470] hover:bg-[#533470] hover:text-white'
+                    "
                   >
                     {{
-                      hasBeautySelections ? "ویرایش انتخاب‌ها" : "تکمیل کنید"
+                      isBeautyMissionDone
+                        ? "تکمیل شده"
+                        : hasBeautySelections
+                          ? "ویرایش انتخاب‌ها"
+                          : "تکمیل کنید"
                     }}
                   </button>
                 </div>
@@ -283,16 +292,18 @@
                   </div>
                 </div>
 
+                <!-- ماموریت ۲: تکمیل اطلاعات شخصی -->
                 <div class="pt-4 text-left">
                   <button
                     @click="openPersonalModal"
-                    class="border border-[#533470] text-[#533470] hover:bg-[#533470] hover:text-white px-5 py-1.5 rounded-lg text-xs font-bold transition duration-200 cursor-pointer"
+                    class="px-5 py-1.5 rounded-lg text-xs font-bold transition duration-200 cursor-pointer"
+                    :class="
+                      isPersonalMissionDone
+                        ? 'border border-emerald-600 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                        : 'border border-[#533470] text-[#533470] hover:bg-[#533470] hover:text-white'
+                    "
                   >
-                    {{
-                      isPersonalProfileComplete
-                        ? "ویرایش اطلاعات"
-                        : "تکمیل کنید"
-                    }}
+                    {{ isPersonalMissionDone ? "تکمیل شده" : "تکمیل کنید" }}
                   </button>
                 </div>
               </div>
@@ -464,7 +475,18 @@ const openPersonalModal = async () => {
 const handlePersonalSaved = async () => {
   // پروفایل تازه + خلاصه‌ی کلاب (برای سکه‌ی ماموریت)
   await Promise.all([fetchProfile(), fetchSummary()]);
+  // رفرش کردن سکه‌ها در سیدبار
+  void refreshNuxtData("panel-club-points");
 };
+
+// بررسی تکمیل بودن ماموریت‌ها مستقیماً از ریسپانس API summary
+const isBeautyMissionDone = computed(() => {
+  return Boolean(summaryData.value?.missions?.beauty);
+});
+
+const isPersonalMissionDone = computed(() => {
+  return Boolean(summaryData.value?.missions?.profile);
+});
 
 const isPersonalProfileComplete = computed(() => {
   const u = profileData.value?.user;
@@ -524,6 +546,8 @@ const closePersonalModal = () => {
 const handleBeautyProfileSaved = async () => {
   hasBeautySelections.value = true;
   await fetchSummary();
+  // رفرش کردن سکه‌ها در سیدبار
+  void refreshNuxtData("panel-club-points");
 };
 
 const checkMyBeautySelections = async () => {

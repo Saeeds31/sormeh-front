@@ -30,10 +30,10 @@ export const useContactLinks = (contact = {}) => {
   // شناسهٔ پیش‌فرض همهٔ شبکه‌ها یکسان است؛ هرکدام جداگانه قابل تغییرند.
   const instagramId =
     c.instagramId || "https://www.instagram.com/sormeh.cosmetic_/?hl=en";
-  const eitaaId = c.eitaaId || "@sormeh.cosmetic__";
-  const rubikaId = c.rubikaId || "@sormeh.cosmetic__";
-  const soroushId = c.soroushId || "@sormeh.cosmetic__";
-  const baleId = c.baleId || "@sormeh.cosmetic__";
+  const eitaaId = c.eitaaId || "@sormeh.cosmetic_";
+  const rubikaId = c.rubikaId || "@sormeh.cosmetic_";
+  const soroushId = c.soroushId || "@sormeh.cosmetic_";
+  const baleId = c.baleId || "@sormeh.cosmetic_";
 
   // برای سازگاری با مصرف‌کنندگان احتمالی قبلی حفظ شده‌اند.
   const telegramId = c.telegramId || instagramId;

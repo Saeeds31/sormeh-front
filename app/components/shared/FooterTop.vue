@@ -109,7 +109,7 @@
                 rel="noopener"
                 class="text-xs sm:text-base font-bold text-[#4B3073] hover:opacity-80 transition whitespace-nowrap"
                 dir="ltr"
-                >@sormeh.cosmetic__</a
+                >@sormeh.cosmetic_</a
               >
             </div>
           </div>

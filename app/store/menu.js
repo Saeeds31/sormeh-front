@@ -69,6 +69,7 @@ export const useCategoryStore = defineStore("category", () => {
   const { getShopFilters } = useApi();
   const menuItems = ref([]);
   const filters = ref(null);
+  const allCategories = ref([]);
   const loading = ref(false);
   const isLoaded = ref(false);
 
@@ -83,7 +84,18 @@ export const useCategoryStore = defineStore("category", () => {
           subItems: mapSubItems(subCat.sub_categories || subCat.children),
         }))
       : [];
-
+  function handlerCategoriesChildren(categories) {
+    let list = [];
+    categories.forEach((category) => {
+      if (category.all_children && category.all_children.length) {
+        list.push(category);
+        list.push(...handlerCategoriesChildren(category.all_children));
+      } else {
+        list.push(category);
+      }
+    });
+    return list;
+  }
   const fetchMenuData = async ({ force = false } = {}) => {
     if (menuItems.value.length > 0) return;
     if (isLoaded.value && !force) return filters.value;
@@ -93,6 +105,8 @@ export const useCategoryStore = defineStore("category", () => {
     try {
       const response = await getShopFilters();
       filters.value = response;
+      allCategories.value = handlerCategoriesChildren(response.data.categories);
+
       const categories = response?.categories || [];
       menuItems.value = categories.map((cat) => ({
         id: cat.id,
@@ -130,5 +144,6 @@ export const useCategoryStore = defineStore("category", () => {
     fetchMenuData,
     fetchFilters,
     clear,
+    allCategories,
   };
 });

@@ -28,7 +28,7 @@
           به دنیای زیبایی و سلامت گالری سرمه خوش آمدید. داستان ما از دو دهه پیش
           در شهر زیبای گرگان آغاز شد؛ زمانی که با یک هدف ساده اما بزرگ پا به این
           عرصه گذاشتیم: «ارائه محصولاتی که شایسته زیبایی و سلامت پوست شما باشد».
-          امروز، پس از ۱۴ سال تجربه و افتخار همراهی با شما، گالری سرمه تنها یک
+          امروز، پس از ۲ دهه تجربه و افتخار همراهی با شما، گالری سرمه تنها یک
           فروشگاه لوازم آرایشی و بهداشتی نیست، بلکه به یک مرجع تخصصی و قابل
           اعتماد برای عاشقان زیبایی تبدیل شده است.
         </p>
@@ -44,9 +44,9 @@
             class="bg-purple-200/70 backdrop-blur-md p-4 rounded-2xl text-center flex flex-col items-center justify-center shadow-xs"
           >
             <span class="text-2xl lg:text-3xl font-bold text-purple-900 mb-2"
-              >۱۴+</span
+              >۱۳۸۷</span
             >
-            <span class="text-muted text-sm font-medium">سابقه و اعتبار</span>
+            <span class="text-muted text-sm font-medium">سال تاسیس </span>
           </div>
           <div
             class="bg-purple-200/70 backdrop-blur-md p-4 rounded-2xl text-center flex flex-col items-center justify-center shadow-xs"

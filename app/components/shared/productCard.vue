@@ -105,6 +105,7 @@
 
 <script setup>
 import { computed, onMounted } from "vue";
+import { toast } from "vue3-toastify";
 import { useWishlist } from "@/composables/useWishlist";
 import { useAuth } from "@/composables/useAuth";
 
@@ -150,12 +151,26 @@ const isFavoriteComputed = computed(
 const toggleFavorite = async () => {
   const token =
     typeof window !== "undefined" ? localStorage.getItem("auth-token") : null;
+
+  // اگر لاگین نباشد، مدال لاگین باز می‌شود
   if (!token) {
     if (loginModal) loginModal.value = true;
     return;
   }
-  const wasAdded = await toggleWishlist(props.product?.id);
-  if (!wasAdded) emit("favorite-removed", props.product?.id);
+
+  try {
+    const wasAdded = await toggleWishlist(props.product?.id);
+
+    if (wasAdded) {
+      toast.success("محصول به لیست علاقه‌مندی‌ها اضافه شد.");
+    } else {
+      toast.info("محصول از لیست علاقه‌مندی‌ها حذف شد.");
+      emit("favorite-removed", props.product?.id);
+    }
+  } catch (error) {
+    console.error("Wishlist error:", error);
+    toast.error("خطایی رخ داد، لطفاً مجدداً تلاش کنید.");
+  }
 };
 
 const originalPrice = computed(() => Number(props.product?.price || 0));

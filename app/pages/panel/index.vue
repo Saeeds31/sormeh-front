@@ -16,10 +16,15 @@
 
       <button
         type="button"
-        class="shrink-0 rounded-lg bg-[#719b3f] px-1.5 md:px-4 py-2 text-xs text-white"
+        class="shrink-0 rounded-lg px-1.5 md:px-4 py-2 text-xs text-white transition"
+        :class="
+          isBeautyMissionDone
+            ? 'bg-emerald-600 hover:bg-emerald-700'
+            : 'bg-[#719b3f] hover:bg-[#5e8234]'
+        "
         @click="openBeautyModal"
       >
-        تکمیل پروفایل بیوتی
+        {{ isBeautyMissionDone ? "تکمیل شده" : "تکمیل پروفایل بیوتی" }}
       </button>
     </div>
     <div class="card rounded-xl md:bg-gray-50 md:p-8 p-2">
@@ -91,9 +96,8 @@
 
 <script setup>
 import { useApi } from "@/composables/api/useApi";
-import { CoinsIcon } from "lucide-vue-next";
 import { usePanelModal } from "~/composables/usePanelModal";
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import Coin from "~/components/icon/Coin.vue";
 
 definePageMeta({
@@ -103,6 +107,23 @@ definePageMeta({
 const { openModal, closeModal } = usePanelModal();
 
 const { getUserProfile } = useApi();
+const { $api } = useNuxtApp();
+
+const summaryData = ref(null);
+
+const fetchSummary = async () => {
+  try {
+    const res = await $api.get("/front/club/summary");
+    summaryData.value = res?.data ?? res;
+  } catch (error) {
+    console.error("Error fetching club summary:", error);
+  }
+};
+
+const isBeautyMissionDone = computed(() =>
+  Boolean(summaryData.value?.missions?.beauty),
+);
+fetchSummary();
 
 // دریافت اطلاعات کاربر از API
 const {
@@ -153,9 +174,9 @@ function closeBeautyModal() {
   }
 }
 
-function handleBeautySaved() {
-  // اگر بعد از ذخیره لازم است اطلاعات کاربر هم تازه شود:
-  refreshProfile();
+async function handleBeautySaved() {
+  await Promise.all([refreshProfile(), fetchSummary()]);
+  void refreshNuxtData("panel-club-points");
 }
 
 async function handleSave() {
