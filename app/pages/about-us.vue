@@ -123,7 +123,7 @@ const { getBlogs } = useApi();
 // داده‌های پیش‌فرض درباره ما
 const defaultAbout = {
   hero: {
-    imageSrc: "/images/about/Group.svg",
+    imageSrc: "/images/about/sormeh.webp",
     alt: "گالری سرمه",
     fallbackSrc: "/images/contact/Group.svg",
   },

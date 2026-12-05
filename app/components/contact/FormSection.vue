@@ -100,7 +100,7 @@
     <div class="w-full lg:w-5/12 flex justify-center order-1 lg:order-2">
       <div class="relative w-full rounded-2lg overflow-hidden">
         <SharedAppImage
-          src="/images/contact-hero.svg"
+          src="/images/contact-hero.webp"
           alt="Sormeh Online Contact"
           loading="eager"
           img-class="w-full h-auto object-cover"

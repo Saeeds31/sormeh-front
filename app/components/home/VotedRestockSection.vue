@@ -56,7 +56,7 @@
 
         <img
           class="restock-banner"
-          src="/images/YOUR_RESTOCK_BANNER.svg"
+          src="/images/recharge.webp"
           alt="محصولات شارژ مجدد"
           loading="lazy"
         />

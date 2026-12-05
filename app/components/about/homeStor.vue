@@ -18,7 +18,7 @@
         class="absolute max-md:-top-32 -top-52 left-1/2 -translate-x-1/2 lg:translate-x-0 lg:left-8 lg:top-[-4rem] w-full max-w-[380px] lg:w-[425px] xl:w-[460px] flex justify-center items-end z-30 pointer-events-none"
       >
         <SharedAppImage
-          src="/images/about-products.svg"
+          src="/images/about-products.webp"
           alt="محصولات فروشگاه"
           img-class="w-auto h-[240px] sm:h-[280px] lg:h-[310px] object-contain drop-shadow-[0_20px_25px_rgba(0,0,0,0.2)] pointer-events-auto"
           loading="lazy"
