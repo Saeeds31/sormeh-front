@@ -2,9 +2,15 @@
   <div class="relative w-full h-full newProductHome">
     <Swiper
       dir="rtl"
-      :modules="[Navigation, Pagination]"
+      :modules="[Navigation, Pagination, Autoplay]"
       :slides-per-view="1.2"
       :space-between="12"
+      :loop="true"
+      :autoplay="{
+        delay: 3000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      }"
       :breakpoints="{
         480: { slidesPerView: 1.3, spaceBetween: 14 },
         640: { slidesPerView: 1.8, spaceBetween: 18 },
@@ -31,7 +37,7 @@
 
 <script setup>
 import { Swiper, SwiperSlide } from "swiper/vue";
-import { Navigation, Pagination } from "swiper/modules";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/navigation";

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex flex-col sm:flex-row gap-4 p-5 rounded-xl hover:shadow-md transition-shadow"
+    class="flex flex-row sm:flex-row gap-4 p-5 bg-white border border-gray-100 rounded-2xl hover:shadow-lg transition-all duration-300"
   >
     <figure
       class="md:mx-auto m-0 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-gray-100 sm:mx-0 sm:h-14 sm:w-14"
@@ -16,20 +16,26 @@
     </figure>
 
     <div class="flex-1">
-      <div class="flex flex-col gap-2 mb-2">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-          <h3 class="text-sm sm:text-base font-bold m-0">
-            {{ comment.name }}
-          </h3>
-          <span class="text-xs sm:text-sm text-muted">
-            {{ comment.date }}
-          </span>
+      <div class="flex items-start gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-col gap-2 mb-2">
+            <div
+              class="flex flex-wrap sm:flex-row sm:items-center justify-between gap-1 sm:gap-3"
+            >
+              <h3 class="text-sm sm:text-base font-bold m-0">
+                {{ comment.name }}
+              </h3>
+              <span class="text-xs sm:text-sm text-muted">
+                {{ comment.date }}
+              </span>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base leading-relaxed mb-5 m-0">
+            {{ comment.content ?? comment.text }}
+          </p>
         </div>
       </div>
-
-      <p class="text-sm sm:text-base leading-relaxed mb-3 m-0">
-        {{ comment.content ?? comment.text }}
-      </p>
 
       <div
         class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 flex-wrap"
