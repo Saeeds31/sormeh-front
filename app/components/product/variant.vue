@@ -1,4 +1,3 @@
-<!-- app/components/product/variant.vue -->
 <script setup>
 import { computed, ref, watch } from "vue";
 import ProductVerityWeight from "~/components/product/verity/weight.vue";
@@ -84,6 +83,7 @@ const primaryOptions = computed(() => {
         id: value.id,
         value: value.value,
         label: value.value,
+        extra: value.extra,
         isAvailable: available,
       };
     }
@@ -98,6 +98,7 @@ const primaryOptions = computed(() => {
     return {
       id: value.id,
       value: value.value,
+      extra: value.extra,
       label: value.value,
       isAvailable: available,
     };
@@ -116,6 +117,7 @@ const secondaryOptions = computed(() => {
     return attribute.values.map((value) => ({
       id: value.id,
       value: value.value,
+      extra: value.extra,
       label: value.value,
       isAvailable: hasAnyAvailableVariant(attribute.id, value.id),
     }));
@@ -133,6 +135,7 @@ const secondaryOptions = computed(() => {
       return {
         id: value.id,
         value: value.value,
+        extra: value.extra,
         label: value.value,
         isAvailable: available,
       };
@@ -223,22 +226,12 @@ watch(quantity, (newQuantity) => {
 
 <template>
   <div class="flex flex-col gap-4">
-    <ProductVerityWeight
-      v-if="primaryOptions.length"
-      v-model="selectedPrimaryId"
-      :options="primaryOptions"
-      :label="primaryLabel"
-      :show-error="showError && !selectedPrimaryId"
-    />
+    <ProductVerityWeight v-if="primaryOptions.length" v-model="selectedPrimaryId" :options="primaryOptions"
+      :label="primaryLabel" :show-error="showError && !selectedPrimaryId" />
 
     <!-- 🔹 :disabled حذف شد تا سایزها قبل از انتخاب رنگ آزاد باشن -->
-    <ProductVerityWeight
-      v-if="secondaryOptions.length"
-      v-model="selectedSecondaryId"
-      :options="secondaryOptions"
-      :label="secondaryLabel"
-      :show-error="showError && secondaryRequired && !selectedSecondaryId"
-    />
+    <ProductVerityWeight v-if="secondaryOptions.length" v-model="selectedSecondaryId" :options="secondaryOptions"
+      :label="secondaryLabel" :show-error="showError && secondaryRequired && !selectedSecondaryId" />
 
     <!-- <ProductVerityCount v-model="quantity" /> -->
     <span class="text-red-500" v-if="addToCartMessage">{{

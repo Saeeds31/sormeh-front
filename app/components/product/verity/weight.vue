@@ -47,7 +47,7 @@ const normalizeToArray = (input) => {
     try {
       const parsed = JSON.parse(input);
       if (Array.isArray(parsed)) return parsed;
-    } catch (error) {}
+    } catch (error) { }
 
     if (input.includes(",")) return input.split(",").map((item) => item.trim());
     return [input];
@@ -65,11 +65,13 @@ const normalizedOptions = computed(() => {
     if (item && typeof item === "object") {
       const id = item.id ?? item.value ?? item.title ?? item.label ?? item;
       const value = item.value ?? item.id ?? item.title ?? item.label ?? "";
+      const extra = item.extra;
       const label = safeDecode(item.label ?? item.title ?? item.value ?? "");
       return {
         id,
         value,
         label,
+        extra,
         isAvailable: item.isAvailable ?? item.is_available ?? true,
       };
     }
@@ -108,7 +110,7 @@ const selectOption = (option) => {
 </script>
 
 <template>
-  <div class="w-[80%]">
+  <div class="w-full md:w-[80%]">
     <p v-if="label" class="text-base pr-1 font-bold text-gray-900 mb-2">
       {{ label }} :
       <span v-if="selectedOption" class="font-normal">
@@ -117,35 +119,25 @@ const selectOption = (option) => {
     </p>
 
     <div class="grid grid-cols-4 gap-2">
-      <button
-        v-for="option in normalizedOptions"
-        :key="option.id"
-        type="button"
-        :disabled="disabled || !option.isAvailable"
-        @click="selectOption(option)"
-        class="relative text-center border p-2 rounded-inner transition-colors duration-200 text-xs"
-        :class="[
+      <button v-for="option in normalizedOptions" :key="option.id" type="button"
+        :disabled="disabled || !option.isAvailable" @click="selectOption(option)"
+        class="relative text-center border flex flex-col  rounded-inner overflow-hidden transition-colors duration-200 text-xs md:h-[64px] h-auto" :class="[
           selectedOption?.id === option.id && option.isAvailable && !disabled
-            ? 'bg-secondary text-primery !border-black'
+            ? 'bg-secondary text-primery !border-black !border-2'
             : 'bg-primary text-muted border-border-light',
           disabled || !option.isAvailable
             ? 'cursor-not-allowed opacity-60'
             : 'cursor-pointer',
-        ]"
-      >
-        <span :class="{ 'line-through': !option.isAvailable }">{{
+        ]">
+        <span v-if="option.extra && option.extra.includes('#')" class="attrbg" :style="{ backgroundColor: option.extra }"></span>
+        <span class="p-2" :class="{ 'line-through': !option.isAvailable }">{{
           option.label
-        }}</span>
+        }}
+        </span>
 
         <!-- 🔹 ضربدر روی گزینه ناموجود -->
-        <svg
-          v-if="!option.isAvailable"
-          class="absolute inset-0 m-auto w-6 h-6 text-red-500 pointer-events-none"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
+        <svg v-if="!option.isAvailable" class="absolute scale-[2] inset-0 m-auto w-6 h-6 text-red-500 pointer-events-none"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="4" y1="4" x2="20" y2="20" />
           <line x1="20" y1="4" x2="4" y2="20" />
         </svg>
@@ -157,3 +149,10 @@ const selectOption = (option) => {
     </p>
   </div>
 </template>
+<style>
+span.attrbg {
+    height: 40px;
+    display: block;
+    width: 100%;
+}
+</style>
