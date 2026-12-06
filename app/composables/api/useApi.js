@@ -21,7 +21,7 @@ export const useApi = () => {
         max_price: params.max_price ?? undefined,
         category_ids: params.category_ids ?? undefined,
         category_slug: params.category_slug ?? undefined,
-        weight: params.weight ?? undefined,
+        attribute_values: params.attribute_value_ids ?? undefined,
         sort: params.sort_by ?? undefined,
         page: params.page ?? undefined,
       }).filter(([, v]) => v !== undefined && v !== ""),

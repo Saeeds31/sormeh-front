@@ -1,60 +1,3 @@
-<!-- <template>
-  <div class="p-4 border rounded-lg">
-    <div class="flex justify-between items-center mb-2">
-      <h3 class="font-bold">دسته‌بندی</h3>
-      <button @click="collapsed = !collapsed">
-        <IconArrowTop v-if="collapsed" />
-        <IconArrowBottom v-else />
-      </button>
-    </div>
-
-    <div v-show="!collapsed" class="flex flex-col gap-2">
-      <label
-        v-for="item in categories"
-        :key="item.id"
-        class="flex justify-between items-center border-b last:border-b-0 pb-1"
-      >
-        <span>{{ item.title }}</span>
-        <input
-          type="checkbox"
-          :value="item.id"
-          v-model="localSelectedCategories"
-          class="ml-2 accent-green-600"
-        />
-      </label>
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { ref, watch } from 'vue'
-
-const props = defineProps({
-  selectedCategories: {
-    type: Array,
-    default: () => []
-  },
-  categories: {
-    type: Array,
-    default: () => []
-  }
-})
-
-const emit = defineEmits(['update:selectedCategories'])
-
-const collapsed = ref(false)
-const localSelectedCategories = ref([...props.selectedCategories])
-
-watch(localSelectedCategories, (val) => {
-  emit('update:selectedCategories', val)
-})
-
-watch(() => props.selectedCategories, (val) => {
-  localSelectedCategories.value = [...val]
-})
-</script> -->
-
-<!-- app/components/products/filters.vue -->
 <template>
   <div class="p-4 rounded-inner lg:bg-[#F2EFF9]">
     <!-- عنوان فیلتر -->
@@ -79,7 +22,7 @@ watch(() => props.selectedCategories, (val) => {
         :key="cat.id"
         class="flex flex-col gap-2 border-b last:border-b-0 pb-3"
       >
-        <!-- دسته اصلی: اگر فرزند دارد فقط فلش و عنوان، اگر فرزند ندارد چک‌باکس -->
+        <!-- دسته اصلی -->
         <div class="flex justify-between items-center">
           <div class="flex items-center gap-2">
             <input
@@ -95,6 +38,7 @@ watch(() => props.selectedCategories, (val) => {
 
           <!-- فلش باز و بسته کردن اگر فرزند دارد -->
           <button
+            v-if="hasChildren(cat)"
             type="button"
             class="p-1"
             :aria-expanded="isSubOpen(cat.id)"
@@ -120,7 +64,7 @@ watch(() => props.selectedCategories, (val) => {
             :key="sub.id"
             class="flex flex-col gap-2"
           >
-            <!-- زیرمجموعه سطح اول: اگر فرزند دارد فقط فلش، اگر فرزند ندارد چک‌باکس -->
+            <!-- زیرمجموعه سطح اول -->
             <div class="flex justify-between items-center">
               <div class="flex items-center">
                 <input
@@ -135,6 +79,7 @@ watch(() => props.selectedCategories, (val) => {
               </div>
 
               <button
+                v-if="hasChildren(sub)"
                 type="button"
                 class="p-3"
                 :aria-expanded="isSubOpen(sub.id)"
@@ -150,7 +95,7 @@ watch(() => props.selectedCategories, (val) => {
               </button>
             </div>
 
-            <!-- فرزندان سطح دوم (همیشه آخرین سطح / برگ هستند و چک‌باکس دارند) -->
+            <!-- فرزندان سطح دوم (برگ‌ها) -->
             <div
               v-if="hasChildren(sub) && isSubOpen(sub.id)"
               class="pr-4 flex flex-col !gap-3"
@@ -215,27 +160,88 @@ const hasChildren = (item) => {
   return Array.isArray(children) && children.length > 0;
 };
 
-// تغییر ناشی از چک‌باکس را فقط در صورت تغییر واقعی به والد بفرست.
+/**
+ * شناسهٔ همهٔ والدینی که حداقل یک فرزندِ انتخاب‌شده (در هر عمقی) دارند
+ * را برمی‌گرداند تا مسیر از ریشه تا برگ انتخاب‌شده باز بماند.
+ */
+function computeSelectedPath(categories, selectedIds) {
+  const selected = new Set(selectedIds.map(String));
+  const path = new Set();
+
+  const walk = (nodes, ancestors) => {
+    let anySelected = false;
+    for (const node of nodes) {
+      const isSelected = selected.has(String(node.id));
+
+      let childHasSelected = false;
+      const children = getChildren(node);
+      if (children.length) {
+        childHasSelected = walk(children, [...ancestors, node.id]);
+      }
+
+      if (isSelected || childHasSelected) {
+        anySelected = true;
+        // خود گره اگر فرزند دارد باید باز باشد (تا فرزند انتخاب‌شده دیده شود)
+        if (children.length) path.add(node.id);
+        // اجدادش هم باز شوند
+        ancestors.forEach((a) => path.add(a));
+      }
+    }
+    return anySelected;
+  };
+
+  walk(categories, []);
+  return path;
+}
+
+/**
+ * openSubs را طوری تنظیم می‌کند که:
+ * - گره‌های مسیر انتخاب‌شده باز باشند
+ * - وضعیت دستیِ کاربر برای بقیه حفظ شود
+ */
+function syncOpenStateFromSelection() {
+  const path = computeSelectedPath(
+    props.categories,
+    localSelectedCategories.value
+  );
+
+  for (const id of path) {
+    openSubs.value[id] = true;
+  }
+}
+
+// اولین بار که کامپوننت mount می‌شود
+syncOpenStateFromSelection();
+
+// هر بار انتخاب‌ها عوض شدند، مسیر انتخاب‌شده را باز کن
 watch(
   localSelectedCategories,
   (value) => {
     if (!sameIds(value, props.selectedCategories)) {
       emit("update:selectedCategories", [...value]);
     }
+    syncOpenStateFromSelection();
   },
-  { deep: true },
+  { deep: true }
 );
 
-// تغییر ناشی از URL یا «حذف همه فیلترها» را فقط در صورت نیاز اعمال کن.
+// تغییر ناشی از URL یا «حذف همه فیلترها»
 watch(
   () => props.selectedCategories,
   (value) => {
     const nextValue = value ?? [];
-
     if (!sameIds(localSelectedCategories.value, nextValue)) {
       localSelectedCategories.value = [...nextValue];
     }
+    syncOpenStateFromSelection();
   },
-  { deep: true },
+  { deep: true }
+);
+
+// اگر دسته‌ها بعداً async لود شدند، دوباره مسیر را باز کن
+watch(
+  () => props.categories,
+  () => syncOpenStateFromSelection(),
+  { deep: true }
 );
 </script>

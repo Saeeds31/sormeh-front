@@ -7,7 +7,7 @@
       <ProductsAside
         class="hidden lg:block"
         v-model:selectedCategories="filters.categories"
-        v-model:selectedWeight="filters.weights"
+        v-model:selectedAttributeValues="filters.attribute_values"
         v-model:onlyAvailable="filters.inStock"
         v-model:priceRange="filters.priceRange"
         v-model:query="filters.search"
@@ -15,17 +15,10 @@
       />
 
       <div class="flex-1">
-        <ProductsSort
-          class="hidden lg:block"
-          v-model="sortBy"
-          :total="paginationData?.total ?? 0"
-        />
+        <ProductsSort class="hidden lg:block" v-model="sortBy" :total="paginationData?.total ?? 0" />
 
-        <div
-          v-if="activeFilters.length"
-          class="flex flex-wrap items-center justify-start gap-3 my-3"
-        >
-          <!-- دکمه حذف همه فیلترها (سمت چپِ چیپ‌ها) -->
+        <div v-if="activeFilters.length" class="flex flex-wrap items-center justify-start gap-3 my-3">
+          <!-- دکمه حذف همه فیلترها -->
           <button
             @click="clearAllFilters"
             class="flex items-center gap-2 text-red-500 border-2 !border-red-300 px-3 py-1.5 rounded-md text-xs hover:bg-red-50"
@@ -34,25 +27,23 @@
             حذف همه فیلترها
           </button>
 
-          <!-- چیپ‌های فیلتر (سمت راست) -->
+          <!-- چیپ‌های فیلتر -->
           <div class="flex flex-wrap gap-2">
             <div
               v-for="filter in activeFilters"
-              :key="filter.key"
+              :key="filter.key + '-' + (filter.id ?? '')"
               class="flex items-center gap-2 border-2 !border-gray-200 bg-white px-3 py-1.5 rounded-md text-xs text-gray-500"
             >
               {{ filter.label }}
-              <X
-                class="w-3 h-3 cursor-pointer hover:text-red-500"
-                @click="removeFilter(filter)"
-              />
+              <X class="w-3 h-3 cursor-pointer hover:text-red-500" @click="removeFilter(filter)" />
             </div>
           </div>
         </div>
+
         <ProductsFilterMobile
           class="lg:hidden"
           v-model:selectedCategories="filters.categories"
-          v-model:selectedWeight="filters.weights"
+          v-model:selectedAttributeValues="filters.attribute_values"
           v-model:onlyAvailable="filters.inStock"
           v-model:priceRange="filters.priceRange"
           v-model:query="filters.search"
@@ -68,28 +59,17 @@
           خطا در دریافت محصولات
         </div>
 
-        <div
-          v-else-if="!products?.length"
-          class="text-center text-gray-500 mt-6"
-        >
+        <div v-else-if="!products?.length" class="text-center text-gray-500 mt-6">
           محصولی یافت نشد.
         </div>
 
         <div v-else id="productList" class="mt-5">
           <div class="flex flex-col gap-3 sm:hidden">
-            <ProductCardHorizontal
-              v-for="item in products"
-              :key="item.id"
-              :product="item"
-            />
+            <ProductCardHorizontal v-for="item in products" :key="item.id" :product="item" />
           </div>
 
           <div class="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <SharedProductCard
-              v-for="item in products"
-              :key="item.id"
-              :product="item"
-            />
+            <SharedProductCard v-for="item in products" :key="item.id" :product="item" />
           </div>
         </div>
 
@@ -112,6 +92,7 @@ import { usePageLoading } from "@/composables/usePageLoading";
 import { useCategoryStore } from "~/store/menu.js";
 import ProductCardHorizontal from "~/components/shared/ProductCardHorizontal.vue";
 import { X } from "lucide-vue-next";
+
 const { getProducts, getBase } = useApi();
 const { fetchWishlist } = useWishlist();
 const { loadPageWithBase } = usePageLoading();
@@ -164,12 +145,33 @@ const readCategories = (query) => {
   return [];
 };
 
+/* ------------------------------------------------------------------
+   دیکشنری id → name برای attribute valueها
+   (برای نمایش در چیپ‌ها؛ value همان name نمایشی است)
+------------------------------------------------------------------ */
+const attributeValueMap = computed(() => {
+  const map = {};
+  const attrs =
+    categoryStore.filters?.data?.attributes ||
+    categoryStore.filters?.attributes ||
+    [];
+  attrs.forEach((attr) => {
+    (attr.values || []).forEach((val) => {
+      map[val.id] = val.value;
+    });
+  });
+  return map;
+});
+
 const activeFilters = computed(() => {
   const tags = [];
 
   if (filters.value.search)
     tags.push({ label: `جستجو: ${filters.value.search}`, key: "search" });
-  if (filters.value.inStock) tags.push({ label: "فقط موجود", key: "inStock" });
+
+  if (filters.value.inStock)
+    tags.push({ label: "فقط موجود", key: "inStock" });
+
   if (filters.value.categories.length > 0)
     filters.value.categories.forEach((cate) => {
       tags.push({
@@ -178,6 +180,17 @@ const activeFilters = computed(() => {
         key: "categories",
       });
     });
+
+  // هر attribute value یک چیپ جدا با name
+  if (filters.value.attribute_values.length) {
+    filters.value.attribute_values.forEach((id) => {
+      tags.push({
+        label: attributeValueMap.value[id] || `#${id}`,
+        id,
+        key: "attribute_values",
+      });
+    });
+  }
 
   if (filters.value.priceRange[0] || filters.value.priceRange[1]) {
     tags.push({
@@ -188,12 +201,16 @@ const activeFilters = computed(() => {
 
   return tags;
 });
+
 function findLabelCategory(cate) {
   return categories.value.find((category) => category.id == cate)?.title;
 }
 
 const categories = computed(() => categoryStore.allCategories);
-// 3. متد حذف فیلتر
+
+/* ------------------------------------------------------------------
+   حذف فیلتر
+------------------------------------------------------------------ */
 async function removeFilter(filter) {
   if (filter.key === "search") filters.value.search = "";
   if (filter.key === "inStock") filters.value.inStock = false;
@@ -202,22 +219,36 @@ async function removeFilter(filter) {
       (id) => id != filter.id,
     );
   }
+  if (filter.key === "attribute_values") {
+    if (filter.id !== undefined) {
+      filters.value.attribute_values = filters.value.attribute_values.filter(
+        (id) => String(id) !== String(filter.id),
+      );
+    } else {
+      filters.value.attribute_values = [];
+    }
+  }
   if (filter.key === "price") filters.value.priceRange = ["", ""];
 
   await applyFilters();
 }
+
 function clearAllFilters() {
   filters.value.search = "";
   filters.value.inStock = false;
   filters.value.categories = [];
+  filters.value.attribute_values = [];
   filters.value.priceRange = ["", ""];
   applyFilters();
 }
 
+const toNumberArray = (v) =>
+  v ? String(v).split(",").filter(Boolean).map(Number) : [];
+
 const filters = ref({
   search: route.query.search || "",
   categories: readCategories(route.query),
-  weights: [],
+  attribute_values: toNumberArray(route.query.attribute_values),
   inStock: route.query.in_stock === "1",
   priceRange: [
     route.query.min_price ? Number(route.query.min_price) : "",
@@ -233,6 +264,10 @@ const selectedCategorySlugs = computed(() =>
 const sortBy = ref(route.query.sort_by || "newest");
 const currentPage = ref(Number(route.query.page) || 1);
 
+/* ------------------------------------------------------------------
+   پارامترهای API
+   - attribute valueها با id به API می‌روند (کلید: attribute_value_ids)
+------------------------------------------------------------------ */
 const apiParams = computed(() => ({
   search: filters.value.search || undefined,
   in_stock: filters.value.inStock ? 1 : undefined,
@@ -241,8 +276,8 @@ const apiParams = computed(() => ({
   category_ids: filters.value.categories
     ? filters.value.categories.join(",")
     : undefined,
-  weight: filters.value.weights.length
-    ? filters.value.weights.join(",")
+  attribute_value_ids: filters.value.attribute_values.length
+    ? filters.value.attribute_values.join(",")
     : undefined,
   sort_by: sortBy.value || undefined,
   page: currentPage.value || undefined,
@@ -317,8 +352,10 @@ async function applyFilters() {
     query.category_ids = ids.join(",");
   }
 
-  if (filters.value.weights.length)
-    query.weight = filters.value.weights.join(",");
+  // در URL با attribute_values (idها) ذخیره می‌شود
+  if (filters.value.attribute_values.length)
+    query.attribute_values = filters.value.attribute_values.join(",");
+
   if (sortBy.value && sortBy.value !== "newest") query.sort_by = sortBy.value;
 
   skipPageWatch = true;
@@ -356,8 +393,8 @@ watch(
     filters.value.search = newQuery.search || "";
     filters.value.inStock = newQuery.in_stock === "1";
     filters.value.categories = readCategories(newQuery);
-    filters.value.weights = newQuery.weight
-      ? newQuery.weight.split(",").map(Number)
+    filters.value.attribute_values = newQuery.attribute_values
+      ? String(newQuery.attribute_values).split(",").map(Number)
       : [];
     filters.value.priceRange = [
       newQuery.min_price ? Number(newQuery.min_price) : "",
@@ -374,190 +411,3 @@ watch(
   },
 );
 </script>
-
-<!-- <script setup>
-import { computed, ref, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import { useApi } from "@/composables/api/useApi";
-import { usePageLoading } from "@/composables/usePageLoading";
-import { useCategoryStore } from "~/store/menu.js";
-import ProductCardHorizontal from "~/components/shared/ProductCardHorizontal.vue";
-import { X } from "lucide-vue-next";
-const { getProducts, getBase } = useApi();
-const { fetchWishlist } = useWishlist();
-const { loadPageWithBase } = usePageLoading();
-const route = useRoute();
-const router = useRouter();
-
-await useCategoryStore.fetchMenuData();
-
-const activeFilters = computed(() => {
-  const tags = [];
-
-  if (filters.value.search)
-    tags.push({ label: `جستجو: ${filters.value.search}`, key: "search" });
-  if (filters.value.inStock) tags.push({ label: "فقط موجود", key: "inStock" });
-  if (filters.value.categories.length > 0)
-    tags.push({
-      label: `دسته بندی (${filters.value.categories.length})`,
-      key: "categories",
-    });
-  if (filters.value.priceRange[0] || filters.value.priceRange[1]) {
-    tags.push({
-      label: `قیمت: ${filters.value.priceRange[0]} تا ${filters.value.priceRange[1]}`,
-      key: "price",
-    });
-  }
-
-  return tags;
-});
-
-async function removeFilter(filter) {
-  if (filter.key === "search") filters.value.search = "";
-  if (filter.key === "inStock") filters.value.inStock = false;
-  if (filter.key === "categories") filters.value.categories = [];
-  if (filter.key === "price") filters.value.priceRange = [0, 2000000];
-
-  await applyFilters();
-}
-function clearAllFilters() {
-  filters.value.search = "";
-  filters.value.inStock = false;
-  filters.value.categories = [];
-  filters.value.priceRange = [0, 2000000];
-  applyFilters();
-}
-
-const filters = ref({
-  search: route.query.search || "",
-  categories: route.query.category_ids
-    ? route.query.category_ids.split(",")
-    : [],
-  weights: [],
-  inStock: route.query.in_stock === "1",
-  priceRange: [
-    route.query.min_price ? Number(route.query.min_price) : "",
-    route.query.max_price ? Number(route.query.max_price) : "",
-  ],
-});
-
-const sortBy = ref(route.query.sort_by || "newest");
-const currentPage = ref(Number(route.query.page) || 1);
-
-const apiParams = computed(() => ({
-  search: filters.value.search || undefined,
-  in_stock: filters.value.inStock ? 1 : undefined,
-  min_price: filters.value.priceRange[0] || undefined,
-  max_price: filters.value.priceRange[1] || undefined,
-  category_ids: filters.value.categories
-    ? filters.value.categories.join(",")
-    : undefined,
-  weight: filters.value.weights.length
-    ? filters.value.weights.join(",")
-    : undefined,
-  sort_by: sortBy.value || undefined,
-  page: currentPage.value || undefined,
-}));
-
-const pending = ref(true);
-const error = ref(null);
-const data = ref(null);
-
-try {
-  await loadPageWithBase(
-    [
-      async () => {
-        const response = await getProducts(apiParams.value);
-        data.value = response;
-        return response;
-      },
-      async () => await fetchWishlist(),
-    ],
-    "در حال بارگذاری محصولات...",
-    getBase,
-  );
-} catch (err) {
-  error.value = err;
-  console.error("خطا در بارگذاری محصولات:", err);
-} finally {
-  pending.value = false;
-}
-
-const products = computed(() => data.value?.data?.data || []);
-const paginationData = computed(() => data.value?.data || {});
-const totalPages = computed(() => paginationData.value.last_page || 1);
-
-const refresh = async () => {
-  pending.value = true;
-  error.value = null;
-  try {
-    await loadPageWithBase(
-      [
-        async () => {
-          const response = await getProducts(apiParams.value);
-          data.value = response;
-          return response;
-        },
-      ],
-      "در حال بارگذاری مجدد...",
-    );
-  } catch (err) {
-    error.value = err;
-  } finally {
-    pending.value = false;
-  }
-};
-
-async function applyFilters() {
-  const query = {};
-
-  if (apiParams.value.search) query.search = apiParams.value.search;
-  if (apiParams.value.in_stock) query.in_stock = apiParams.value.in_stock;
-  if (apiParams.value.min_price) query.min_price = apiParams.value.min_price;
-  if (apiParams.value.max_price) query.max_price = apiParams.value.max_price;
-  if (apiParams.value.category_ids)
-    query.category_ids = apiParams.value.category_ids;
-  if (filters.value.weights.length)
-    query.weight = filters.value.weights.join(",");
-  if (sortBy.value && sortBy.value !== "newest") query.sort_by = sortBy.value;
-
-  currentPage.value = 1;
-
-  await router.push({ query });
-}
-
-watch(sortBy, () => {
-  applyFilters();
-});
-
-watch(currentPage, async (newPage) => {
-  const query = { ...route.query };
-  if (newPage > 1) {
-    query.page = newPage;
-  } else {
-    delete query.page;
-  }
-  await router.push({ query });
-});
-
-watch(
-  () => route.query,
-  (newQuery) => {
-    filters.value.search = newQuery.search || "";
-    filters.value.inStock = newQuery.in_stock === "1";
-    filters.value.categories = newQuery.category_id
-      ? [Number(newQuery.category_id)]
-      : [];
-    filters.value.weights = newQuery.weight
-      ? newQuery.weight.split(",").map(Number)
-      : [];
-    filters.value.priceRange = [
-      newQuery.min_price ? Number(newQuery.min_price) : 0,
-      newQuery.max_price ? Number(newQuery.max_price) : 2000000,
-    ];
-    sortBy.value = newQuery.sort_by || "newest";
-    currentPage.value = Number(newQuery.page) || 1;
-    refresh();
-  },
-);
-</script> -->

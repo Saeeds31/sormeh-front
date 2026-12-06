@@ -1,4 +1,3 @@
-<!-- pages/products/[...slug].vue -->
 <template>
   <main class="container mx-auto" dir="rtl">
     <!-- بردکرامب داینامیک -->
@@ -7,7 +6,7 @@
     <section class="flex flex-col lg:flex-row gap-6 md:mt-10">
       <!-- سایدبار دسکتاپ -->
       <ProductsAside class="hidden lg:block" v-model:selectedCategories="filters.categories"
-        v-model:selectedWeight="filters.weights" v-model:onlyAvailable="filters.inStock"
+        v-model:selectedAttributeValues="filters.attribute_values" v-model:onlyAvailable="filters.inStock"
         v-model:priceRange="filters.priceRange" v-model:query="filters.search" @apply-filter="applyFilters" />
 
       <div class="flex-1">
@@ -33,7 +32,7 @@
 
         <!-- فیلتر موبایل -->
         <ProductsFilterMobile class="lg:hidden" v-model:selectedCategories="filters.categories"
-          v-model:selectedWeight="filters.weights" v-model:onlyAvailable="filters.inStock"
+          v-model:selectedAttributeValues="filters.attribute_values" v-model:onlyAvailable="filters.inStock"
           v-model:priceRange="filters.priceRange" v-model:query="filters.search" v-model:sortBy="sortBy"
           @apply-filter="applyFilters" />
 
@@ -166,6 +165,15 @@ const categorySlug = computed(() => {
 });
 
 /* ------------------------------------------------------------------
+   تشخیص دسته از slug مسیر — باید قبل از filters تعریف شود
+------------------------------------------------------------------ */
+const pathCategory = computed(() =>
+  categorySlug.value ? findCategory(categorySlug.value) : null,
+);
+
+const hasPathCategory = computed(() => !!pathCategory.value?.id);
+
+/* ------------------------------------------------------------------
    خواندن دسته‌بندی از کوئری (URL با slug یا category_ids)
 ------------------------------------------------------------------ */
 const readCategories = (query) => {
@@ -182,14 +190,28 @@ const readCategories = (query) => {
 };
 
 /* ------------------------------------------------------------------
+   افزودن آیدی دسته‌ی مسیر به لیست دسته‌های انتخاب‌شده
+   (تا در سایدبار به‌عنوان انتخاب‌شده نمایش داده شود و مسیر باز بماند)
+------------------------------------------------------------------ */
+function withPathCategory(ids = []) {
+  const list = (ids || []).map(String);
+  const pathId = pathCategory.value?.id;
+  if (pathId != null && !list.includes(String(pathId))) {
+    list.push(String(pathId));
+  }
+  return list;
+}
+
+const toNumberArray = (v) =>
+  v ? String(v).split(",").filter(Boolean).map(Number) : [];
+
+/* ------------------------------------------------------------------
    State فیلترها
 ------------------------------------------------------------------ */
 const filters = ref({
   search: route.query.search || "",
-  categories: readCategories(route.query),
-  weights: route.query.weight
-    ? String(route.query.weight).split(",").map(Number)
-    : [],
+  categories: withPathCategory(readCategories(route.query)),
+  attribute_values: toNumberArray(route.query.attribute_values),
   inStock: route.query.in_stock === "1",
   priceRange: [
     route.query.min_price ? Number(route.query.min_price) : "",
@@ -200,15 +222,6 @@ const filters = ref({
 const sortBy = ref(route.query.sort_by || "newest");
 const currentPage = ref(Number(route.query.page) || 1);
 
-/* ------------------------------------------------------------------
-   تشخیص دسته از slug مسیر
------------------------------------------------------------------- */
-const pathCategory = computed(() =>
-  categorySlug.value ? findCategory(categorySlug.value) : null,
-);
-
-const hasPathCategory = computed(() => !!pathCategory.value?.id);
-
 const effectiveCategoryIds = computed(() => {
   const ids = new Set(filters.value.categories.map(String));
   return [...ids];
@@ -216,22 +229,31 @@ const effectiveCategoryIds = computed(() => {
 
 /* ------------------------------------------------------------------
    پارامترهای API
+   - به API همان attribute_value_ids را می‌فرستیم (با id)
 ------------------------------------------------------------------ */
-const apiParams = computed(() => ({
-  search: filters.value.search || undefined,
-  in_stock: filters.value.inStock ? 1 : undefined,
-  min_price: filters.value.priceRange[0] || undefined,
-  max_price: filters.value.priceRange[1] || undefined,
-  category_slug: categorySlug.value || undefined,
-  category_ids: effectiveCategoryIds.value.length
-    ? effectiveCategoryIds.value.join(",")
-    : undefined,
-  weight: filters.value.weights.length
-    ? filters.value.weights.join(",")
-    : undefined,
-  sort_by: sortBy.value || undefined,
-  page: currentPage.value || undefined,
-}));
+const apiParams = computed(() => {
+  const ids = effectiveCategoryIds.value;
+  // اگر دسته‌ی مسیر داریم و فقط همان در لیست است، category_ids را نفرست
+  const onlyPathCategory =
+    hasPathCategory.value &&
+    ids.length === 1 &&
+    String(ids[0]) === String(pathCategory.value.id);
+
+  return {
+    search: filters.value.search || undefined,
+    in_stock: filters.value.inStock ? 1 : undefined,
+    min_price: filters.value.priceRange[0] || undefined,
+    max_price: filters.value.priceRange[1] || undefined,
+    category_slug: categorySlug.value || undefined,
+    category_ids:
+      !onlyPathCategory && ids.length ? ids.join(",") : undefined,
+    attribute_value_ids: filters.value.attribute_values.length
+      ? filters.value.attribute_values.join(",")
+      : undefined,
+    sort_by: sortBy.value || undefined,
+    page: currentPage.value || undefined,
+  };
+});
 
 /* ------------------------------------------------------------------
    بارگذاری اولیه
@@ -283,6 +305,25 @@ const findLabelCategory = (cate) => {
 };
 
 /* ------------------------------------------------------------------
+   دیکشنری id → name برای attribute valueها
+   (برای نمایش در چیپ‌ها)
+------------------------------------------------------------------ */
+const attributeValueMap = computed(() => {
+  const map = {};
+  const attrs =
+    categoryStore.filters?.data?.attributes ||
+    categoryStore.filters?.attributes ||
+    [];
+  attrs.forEach((attr) => {
+    (attr.values || []).forEach((val) => {
+      // value همان name نمایشی است (مثلاً "100 گرم")
+      map[val.id] = val.value;
+    });
+  });
+  return map;
+});
+
+/* ------------------------------------------------------------------
    چیپ‌های فیلتر فعال
 ------------------------------------------------------------------ */
 const activeFilters = computed(() => {
@@ -302,12 +343,14 @@ const activeFilters = computed(() => {
     });
   });
 
-  if (filters.value.weights.length) {
+  // هر attribute value یک چیپ جدا (با name)
+  filters.value.attribute_values.forEach((id) => {
     tags.push({
-      label: `وزن: ${filters.value.weights.join("، ")}`,
-      key: "weights",
+      label: attributeValueMap.value[id] || `#${id}`,
+      id,
+      key: "attribute_values",
     });
-  }
+  });
 
   if (filters.value.priceRange[0] || filters.value.priceRange[1]) {
     tags.push({
@@ -326,11 +369,25 @@ async function removeFilter(filter) {
   if (filter.key === "search") filters.value.search = "";
   if (filter.key === "inStock") filters.value.inStock = false;
   if (filter.key === "categories") {
+    if (
+      pathCategory.value?.id != null &&
+      String(filter.id) === String(pathCategory.value.id)
+    ) {
+      removedPathCategory = true;
+    }
     filters.value.categories = filters.value.categories.filter(
       (id) => String(id) !== String(filter.id),
     );
   }
-  if (filter.key === "weights") filters.value.weights = [];
+  if (filter.key === "attribute_values") {
+    if (filter.id !== undefined) {
+      filters.value.attribute_values = filters.value.attribute_values.filter(
+        (id) => String(id) !== String(filter.id),
+      );
+    } else {
+      filters.value.attribute_values = [];
+    }
+  }
   if (filter.key === "price") filters.value.priceRange = ["", ""];
 
   await applyFilters();
@@ -340,8 +397,9 @@ function clearAllFilters() {
   filters.value.search = "";
   filters.value.inStock = false;
   filters.value.categories = [];
-  filters.value.weights = [];
+  filters.value.attribute_values = [];
   filters.value.priceRange = ["", ""];
+  removedPathCategory = true;
   applyFilters();
 }
 
@@ -381,8 +439,8 @@ async function applyFilters() {
   if (apiParams.value.in_stock) query.in_stock = apiParams.value.in_stock;
   if (apiParams.value.min_price) query.min_price = apiParams.value.min_price;
   if (apiParams.value.max_price) query.max_price = apiParams.value.max_price;
-  if (filters.value.weights.length)
-    query.weight = filters.value.weights.join(",");
+  if (filters.value.attribute_values.length)
+    query.attribute_values = filters.value.attribute_values.join(",");
   if (sortBy.value && sortBy.value !== "newest") query.sort_by = sortBy.value;
 
   const ids = filters.value.categories || [];
@@ -405,10 +463,9 @@ async function applyFilters() {
     currentPage.value = 1;
     await nextTick();
     skipPageWatch = false;
-    await router.push({ query });
+    await router.push({ path: "/products", query });
     return;
   }
-
   const slugs = ids.map((id) => findCategory(id)?.slug).filter(Boolean);
 
   skipPageWatch = true;
@@ -435,6 +492,7 @@ async function applyFilters() {
    Watchers
 ------------------------------------------------------------------ */
 let syncingFromRoute = false;
+let removedPathCategory = false;
 
 watch(sortBy, () => {
   if (syncingFromRoute) return;
@@ -455,8 +513,8 @@ watch(currentPage, async (newPage) => {
 
 watch(categorySlug, (newSlug) => {
   filters.value.search = "";
-  filters.value.categories = [];
-  filters.value.weights = [];
+  filters.value.categories = withPathCategory([]);
+  filters.value.attribute_values = [];
   filters.value.inStock = false;
   filters.value.priceRange = ["", ""];
   sortBy.value = "newest";
@@ -470,9 +528,8 @@ watch(
 
     filters.value.search = newQuery.search || "";
     filters.value.inStock = newQuery.in_stock === "1";
-    filters.value.categories = readCategories(newQuery);
-    filters.value.weights = newQuery.weight
-      ? String(newQuery.weight).split(",").map(Number)
+    filters.value.attribute_values = newQuery.attribute_values
+      ? String(newQuery.attribute_values).split(",").map(Number)
       : [];
     filters.value.priceRange = [
       newQuery.min_price ? Number(newQuery.min_price) : "",
@@ -481,8 +538,15 @@ watch(
     sortBy.value = newQuery.sort_by || "newest";
     currentPage.value = Number(newQuery.page) || 1;
 
+    const fromQuery = readCategories(newQuery);
+    // اگر کاربر دسته‌ی مسیر را حذف کرده، دوباره اضافه نکن
+    filters.value.categories = removedPathCategory
+      ? fromQuery
+      : withPathCategory(fromQuery);
+
     nextTick(() => {
       syncingFromRoute = false;
+      removedPathCategory = false;
     });
 
     refresh();
@@ -490,7 +554,7 @@ watch(
 );
 
 /* ------------------------------------------------------------------
-   SEO (تعریف categoryHeading و categoryDescription اینجا انجام می‌شود)
+   SEO
 ------------------------------------------------------------------ */
 const pageTitle = computed(() =>
   hasCategory.value
@@ -545,7 +609,7 @@ const categoryDescription = computed(() => {
 });
 
 /* ------------------------------------------------------------------
-   مطالعه بیشتر / کمتر  (بعد از تعریف categoryDescription)
+   مطالعه بیشتر / کمتر
 ------------------------------------------------------------------ */
 const isExpanded = ref(false);
 const isDescriptionLong = ref(false);
@@ -555,7 +619,6 @@ const measureRef = ref(null);
 const DESCRIPTION_MAX_HEIGHT = 320;
 
 const measureDescription = () => {
-  // در SSR مرورگر وجود ندارد
   if (typeof window === "undefined") return;
   if (!measureRef.value) {
     isDescriptionLong.value = false;
@@ -566,7 +629,6 @@ const measureDescription = () => {
 };
 
 const checkDescriptionLength = async () => {
-  // در SSR هیچ اندازه‌گیری‌ای لازم نیست
   if (typeof window === "undefined") return;
 
   isExpanded.value = false;
@@ -587,21 +649,18 @@ function toggleDescription() {
   }
 }
 
-// تغییر محتوای توضیحات → اندازه‌گیری مجدد
 watch(
   () => categoryDescription.value,
   () => checkDescriptionLength(),
   { immediate: true, flush: "post" },
 );
 
-// تغییر دسته → اندازه‌گیری مجدد
 watch(
   () => category.value?.id,
   () => checkDescriptionLength(),
   { flush: "post" },
 );
 
-// تغییر عرض صفحه → اندازه‌گیری مجدد
 onMounted(() => {
   if (typeof window === "undefined") return;
   const handler = () => {
@@ -612,7 +671,7 @@ onMounted(() => {
 });
 
 /* ------------------------------------------------------------------
-   SEO Meta (اجرای useSeoMeta بعد از تعریف همه computed ها)
+   SEO Meta
 ------------------------------------------------------------------ */
 useSeoMeta({
   title: () => pageTitle.value,
@@ -727,12 +786,10 @@ useHead({
   background: var(--jb-pink-50, #fdf2f8);
 }
 
-/* جلوگیری از پرش ارتفاع هنگام باز/بسته شدن */
 .category-description {
   will-change: max-height;
 }
 
-/* المان اندازه‌گیری نامرئی */
 .category-description[aria-hidden="true"] {
   visibility: hidden;
   position: absolute;
@@ -741,7 +798,6 @@ useHead({
   z-index: -1;
 }
 
-/* اسکرول بار نازک */
 .category-description::-webkit-scrollbar {
   width: 6px;
 }
