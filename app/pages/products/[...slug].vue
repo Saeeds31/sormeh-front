@@ -161,7 +161,7 @@ const slugArray = computed(() => {
 
 const categorySlug = computed(() => {
   const arr = slugArray.value;
-  return arr.length ? "/" + arr.join("/") : "";
+  return arr.length ? arr[arr.length - 1] : "";
 });
 
 /* ------------------------------------------------------------------

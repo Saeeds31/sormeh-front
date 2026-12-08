@@ -42,7 +42,7 @@
                           :key="`col-${activeMegaCategory.id}-${colIndex}`"
                           class="min-w-0 pl-4 border-l border-gray-100 last:border-l-0">
                           <div v-if="column.title" class="mb-4 pr-3 border-r-2 border-[#4B2A7B]">
-                            <NuxtLink v-if="column.id" :to="categoryLink(column)"
+                            <NuxtLink v-if="column.id" :to="`/products/${column.slug}`"
                               class="text-sm font-bold text-[#2B2B2B] hover:text-[#4B2A7B] transition-colors">
                               {{ column.title }}
                             </NuxtLink>
@@ -53,7 +53,7 @@
 
                           <ul class="space-y-3">
                             <li v-for="child in column.items" :key="child.id" class="leading-6">
-                              <NuxtLink :to="categoryLink(child)"
+                              <NuxtLink :to="`/products/${column.slug}/${child.slug}`"
                                 class="text-sm text-gray-500 hover:text-[#4B2A7B] transition-colors block">
                                 {{ child.title }}
                               </NuxtLink>
@@ -64,7 +64,7 @@
 
                       <div v-else-if="activeMegaCategory" class="h-full flex items-start">
                         <div class="pr-3 border-r-2 border-[#4B2A7B]">
-                          <NuxtLink :to="categoryLink(activeMegaCategory)"
+                          <NuxtLink :to="`/products/${activeMegaCategory.slug}`"
                             class="text-sm font-bold text-[#2B2B2B] hover:text-[#4B2A7B] transition-colors">
                             {{ activeMegaCategory.title }}
                           </NuxtLink>
@@ -231,10 +231,6 @@ const categories = computed(() => {
   return shopFiltersResponse.value?.data?.categories || [];
 });
 
-const categoryLink = (category) => {
-
-  return `/products${category.slug ? category.slug : '?category_id=' + category.id}`;
-};
 
 const setActiveCategory = (category) => {
   activeMegaCategory.value = category || null;
@@ -250,6 +246,7 @@ const activeMegaColumns = computed(() => {
   return rawChildren.map((sub) => ({
     id: sub.id,
     title: sub.title,
+    slug: sub.slug,
     items: sub.children || sub.all_children || [],
   }));
 });
