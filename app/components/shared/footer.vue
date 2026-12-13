@@ -271,14 +271,16 @@ const quickLinks = computed(() => {
 
 // برندهای مطرح
 const featuredBrands = [
-  { name: "مک (M·A·C)", href: "/brand/mac" },
-  { name: "نارس (NARS)", href: "/brand/nars" },
-  { name: "دیور بیوتی (Dior Beauty)", href: "/brand/dior" },
-  { name: "شنل (Chanel)", href: "/brand/chanel" },
-  { name: "تام فورد (Tom Ford)", href: "/brand/tom-ford" },
-  { name: "ریو (Rio)", href: "/brand/rio" },
-  { name: "ان اف (NF)", href: "/brand/nf" },
-  { name: "نام (NAM)", href: "/brand/nam" },
+  { name: "نام (NAM)", href: "" },
+  { name: "درمدیک (DERMEDIC)", href: "" },
+  { name: "ریوکالکشن (RIO collection)", href: "" },
+  { name: "دی‌ام‌جی‌ام (D.M.G.M)", href: "" },
+  { name: "آلتر هیر (ALTER HAIR)", href: "" },
+  { name: "شیگلم (SHEGLAM)", href: "" },
+  { name: "بی بیوتی (Bee Beauty)", href: "" },
+  { name: "ویبو (Wibo)", href: "" },
+  { name: "ژیلت (Gillette)", href: "" },
+  { name: "نیوآ (NIVEA)", href: "" },
 ];
 
 const { getShopFilters } = useApi();

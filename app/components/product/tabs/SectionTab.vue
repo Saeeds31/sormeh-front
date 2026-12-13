@@ -1,133 +1,3 @@
-<!-- <template>
-  <div class="w-full" dir="rtl">
-    <div
-      class="flex justify-center md:justify-center gap-2 bg-[#e9e3f5] px-2 rounded-xl w-full pt-4 mb-6 pb-20"
-    >
-      <button
-        @click="activeTab = 'text'"
-        :class="['tab-button', { active: activeTab === 'text' }]"
-      >
-        توضیحات
-      </button>
-      <button
-        v-if="props.specifications && props.specifications.length"
-        @click="activeTab = 'specifications'"
-        :class="['tab-button', { active: activeTab === 'specifications' }]"
-      >
-        ویژگی ها
-      </button>
-      <button
-        @click="activeTab = 'comment'"
-        :class="['tab-button', { active: activeTab === 'comment' }]"
-      >
-        نظرات
-      </button>
-    </div>
-    <div
-      class="bg-white md:w-[80%] relative -top-22 mx-auto border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm"
-    >
-      <div class="tabs-content">
-        <transition name="fade" mode="out-in">
-          <div v-if="activeTab === 'text'" key="text" class="tab-panel">
-            <productTabsInformation :description="props.description" />
-          </div>
-
-          <div
-            v-else-if="activeTab == 'comment'"
-            key="comment"
-            class="tab-panel"
-          >
-            <productTabsComment :comments="comments" />
-          </div>
-
-          <ul
-            v-else-if="activeTab == 'specifications'"
-            key="specifications"
-            class="tab-panel mt-4"
-          >
-            <li
-              v-for="(item, index) in props.specifications"
-              :key="index"
-              class="grid grid-cols-[250px_1fr]"
-            >
-              <span class="bg-gray-300 px-4 py-3">{{ item.title }}</span>
-              <span class="bg-gray-100 px-4 py-3">{{
-                item.values ? item.values.map((it) => it.value).join(" , ") : ""
-              }}</span>
-            </li>
-          </ul>
-        </transition>
-      </div>
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { ref } from "vue";
-import { toast } from "vue3-toastify";
-
-const props = defineProps({
-  specifications: Array,
-  description: {
-    type: String,
-    default: "",
-  },
-  comments: {
-    type: Object,
-    default: null,
-  },
-});
-const activeTab = ref("text");
-const textContent = ref("");
-
-const commentForm = ref({
-  name: "",
-  email: "",
-  comment: "",
-  saveInfo: false,
-});
-
-const comments = ref([]);
-
-const clearText = () => {
-  const shouldClear = confirm("آیا مطمئن هستید که می‌خواهید متن را پاک کنید؟");
-  if (shouldClear) {
-    textContent.value = "";
-  }
-};
-
-const submitComment = () => {
-  const newComment = {
-    name: commentForm.value.name,
-    email: commentForm.value.email,
-    comment: commentForm.value.comment,
-    date: new Date().toLocaleDateString("fa-IR"),
-  };
-
-  comments.value.unshift(newComment);
-
-  commentForm.value.comment = "";
-  if (!commentForm.value.saveInfo) {
-    commentForm.value.name = "";
-    commentForm.value.email = "";
-  }
-
-  toast.success("نظر شما با موفقیت ثبت شد!");
-};
-</script>
-
-<style scoped>
-.tab-button {
-  padding: 10px 12px;
-  border-radius: 8px;
-}
-
-.tab-button.active {
-  background-color: var(--bg-secondary);
-  color: var(--bg-primary);
-}
-</style> -->
-
 <template>
   <div class="w-full relative" dir="rtl">
     <!-- هدر تب‌ها: در موبایل استیکی، در دسکتاپ استایل کلاسیک -->
@@ -198,7 +68,7 @@ const submitComment = () => {
               />
             </div>
 
-            <div
+            <!-- <div
               v-else-if="activeTab === 'specifications'"
               key="specifications"
               class="tab-panel"
@@ -226,6 +96,58 @@ const submitComment = () => {
                   </span>
                 </li>
               </ul>
+            </div> -->
+            <div
+              v-else-if="activeTab === 'specifications'"
+              key="specifications"
+              class="tab-panel"
+            >
+              <!-- عنوان بخش طبق تصویر با بولت گرد تیره -->
+              <h3
+                class="flex items-center gap-2 text-lg font-bold text-gray-900 mb-6"
+              >
+                <span
+                  class="w-2.5 h-2.5 rounded-full bg-[#3F2356] inline-block"
+                ></span>
+                ویژگی ها
+              </h3>
+
+              <!-- لیست ویژگی‌ها با استایل دقیق عکس -->
+              <ul class="flex flex-col gap-2.5">
+                <li
+                  v-for="(item, index) in props.specifications"
+                  :key="index"
+                  class="grid grid-cols-[220px_1fr] gap-2 items-stretch"
+                >
+                  <!-- ستون عنوان (سمت راست) -->
+                  <span
+                    :class="[
+                      'px-5 py-3 rounded-xl text-sm font-medium flex items-center justify-start',
+                      index % 2 === 0
+                        ? 'bg-[#f4f4f5] text-gray-700'
+                        : 'bg-[#dcdfe4] text-gray-800',
+                    ]"
+                  >
+                    {{ item.title }}
+                  </span>
+
+                  <!-- ستون مقدار (سمت چپ) -->
+                  <span
+                    :class="[
+                      'px-5 py-3 rounded-xl text-sm flex items-center justify-start',
+                      index % 2 === 0
+                        ? 'bg-[#f4f4f5] text-gray-600'
+                        : 'bg-[#dcdfe4] text-gray-800',
+                    ]"
+                  >
+                    {{
+                      item.values
+                        ? item.values.map((it) => it.value).join(" ، ")
+                        : ""
+                    }}
+                  </span>
+                </li>
+              </ul>
             </div>
           </transition>
         </div>
@@ -243,24 +165,42 @@ const submitComment = () => {
             id="mob-section-specifications"
             class="scroll-section pt-4 border-t border-gray-100"
           >
-            <h3 class="text-base font-bold text-gray-800 text-right">
+            <h3
+              class="flex items-center gap-2 text-base font-bold text-gray-900 mb-4"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-[#3F2356] inline-block"
+              ></span>
               ویژگی‌ها
             </h3>
-            <ul class="space-y-2">
+
+            <ul class="flex flex-col gap-2">
               <li
                 v-for="(item, index) in props.specifications"
                 :key="index"
-                class="grid grid-cols-1 border-b border-gray-100 pb-2"
+                class="grid grid-cols-[120px_1fr] gap-1.5 items-stretch"
               >
                 <span
-                  class="bg-gray-300 px-3 py-2 rounded-lg text-sm font-bold"
+                  :class="[
+                    'px-3 py-2.5 rounded-lg text-xs font-medium flex items-center',
+                    index % 2 === 0
+                      ? 'bg-[#f4f4f5] text-gray-700'
+                      : 'bg-[#dcdfe4] text-gray-800',
+                  ]"
                 >
                   {{ item.title }}
                 </span>
-                <span class="bg-gray-100 px-3 py-2 rounded-lg text-sm mt-1">
+                <span
+                  :class="[
+                    'px-3 py-2.5 rounded-lg text-xs flex items-center',
+                    index % 2 === 0
+                      ? 'bg-[#f4f4f5] text-gray-600'
+                      : 'bg-[#dcdfe4] text-gray-800',
+                  ]"
+                >
                   {{
                     item.values
-                      ? item.values.map((it) => it.value).join(" , ")
+                      ? item.values.map((it) => it.value).join(" ، ")
                       : ""
                   }}
                 </span>

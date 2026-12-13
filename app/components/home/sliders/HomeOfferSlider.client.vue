@@ -3,20 +3,13 @@
     <Swiper
       dir="rtl"
       :modules="[Navigation, Pagination, Autoplay]"
-      :slides-per-view="1.2"
+      slides-per-view="auto"
       :space-between="12"
       :loop="true"
       :autoplay="{
         delay: 3000,
         disableOnInteraction: false,
         pauseOnMouseEnter: true,
-      }"
-      :breakpoints="{
-        480: { slidesPerView: 1.3, spaceBetween: 14 },
-        640: { slidesPerView: 1.8, spaceBetween: 18 },
-        768: { slidesPerView: 2.2, spaceBetween: 20 },
-        1024: { slidesPerView: 2.9, spaceBetween: 24 },
-        1280: { slidesPerView: 3.8, spaceBetween: 24 },
       }"
       :navigation="{
         nextEl: nextButtonClass,
@@ -70,3 +63,9 @@ defineProps({
   },
 });
 </script>
+<style>
+/* فقط در اسلایدر شارژ مجدد و پیشنهادهای شگفت‌انگیز */
+.hero-swiper .swiper-slide {
+  width: clamp(220px, 24vw, 290px);
+}
+</style>
