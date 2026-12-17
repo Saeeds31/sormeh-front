@@ -1,4 +1,3 @@
-<!-- app/pages/panel/addresses.vue -->
 <template>
   <div class="md:p-8 md:bg-gray-100 rounded-xl">
     <div class="flex justify-between items-center pb-4 border-b">

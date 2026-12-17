@@ -1,4 +1,3 @@
-// store/cart.js
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 

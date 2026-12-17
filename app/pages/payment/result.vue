@@ -1,4 +1,3 @@
-<!-- app/pages/payment/result.vue -->
 <script setup>
 const route = useRoute();
 

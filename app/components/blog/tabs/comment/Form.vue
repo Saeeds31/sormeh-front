@@ -1,4 +1,3 @@
-<!-- app/components/blog/tabs/comment/Form.vue -->
 <template>
   <div class="p-3 mt-6 rounded-inner border shadow-sm pad">
     <h3 class="text-lg font-bold mb-4 m-0">نظر خود را بنویسید</h3>

@@ -1,4 +1,2 @@
-<!-- app/components/product/relatedProducts.vue -->
-<template>
-</template>
+<template></template>
 <script setup></script>

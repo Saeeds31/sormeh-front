@@ -1,4 +1,3 @@
-<!-- components/shared/ProductCardHorizontal.vue -->
 <template>
   <div
     class="min-w-0 bg-white border border-gray-200 rounded-2xl p-3 flex flex-col justify-between relative shadow-xs"

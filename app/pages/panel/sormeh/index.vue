@@ -1,4 +1,3 @@
-<!-- app/pages/panel/sormeh/index.vue -->
 <template>
   <div class="space-y-6" dir="rtl">
     <!-- کارت اصلی کلاب -->

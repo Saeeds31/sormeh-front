@@ -1,4 +1,3 @@
-<!-- app/pages/blogs.vue -->
 <template>
   <main class="container space-y-10">
     <SharedBreadCrumb :items="[{ label: 'وبلاگ', href: '/blogs' }]" />

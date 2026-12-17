@@ -1,4 +1,3 @@
-<!-- app/components/product/tabs/Comment.vue -->
 <template>
   <div>
     <productTabsForm />

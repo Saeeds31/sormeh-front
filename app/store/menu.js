@@ -1,4 +1,3 @@
-// app/store/menu.js
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { useApi } from "~/composables/api/useApi";

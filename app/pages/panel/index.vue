@@ -1,4 +1,3 @@
-<!-- app/pages/panel/index.vue -->
 <template>
   <div>
     <div

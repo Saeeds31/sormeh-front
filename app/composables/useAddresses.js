@@ -1,4 +1,3 @@
-// app/composables/useAddresses.js
 import { toast } from "vue3-toastify";
 
 export const useAddresses = () => {

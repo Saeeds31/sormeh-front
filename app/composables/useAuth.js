@@ -1,4 +1,3 @@
-// composables/useAuth.js
 import { useSettingStore } from "~/store/settings";
 import { useCartStore } from "~/store/cart";
 
@@ -99,7 +98,6 @@ export const useAuth = () => {
         localStorage.setItem("auth-token", response.data.token);
         localStorage.setItem("user", JSON.stringify(response.data.user));
 
-
         closeModal();
         window.location.reload();
       }
@@ -127,7 +125,6 @@ export const useAuth = () => {
       // ذخیره در localStorage
       localStorage.setItem("auth-token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
-
 
       closeModal();
       window.location.reload();
@@ -157,7 +154,6 @@ export const useAuth = () => {
       localStorage.setItem("auth-token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
 
-
       closeModal();
       window.location.reload();
     } catch (error) {
@@ -172,8 +168,6 @@ export const useAuth = () => {
     sendOtpAgain();
     step.value = "token";
   };
-
-
 
   return {
     loginModal,

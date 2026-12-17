@@ -1,4 +1,3 @@
-<!-- app/components/shared/MobileDoubleRowSlider.vue -->
 <template>
   <div
     ref="sliderContainer"

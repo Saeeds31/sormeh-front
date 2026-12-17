@@ -1,4 +1,3 @@
-<!-- app/pages/categories.vue -->
 <template>
   <div class="min-h-screen bg-white flex flex-col z-50 md:hidden" dir="rtl">
     <!-- هدر بالای صفحه و سرچ -->

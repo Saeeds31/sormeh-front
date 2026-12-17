@@ -1,4 +1,3 @@
-<!-- app/components/shared/MobileNavigation.vue -->
 <template>
   <Teleport to="#teleports">
     <div

@@ -1,4 +1,3 @@
-<!-- app/pages/contact-us.vue -->
 <template>
   <main class="pb-20 flex flex-col container mx-auto !space-y-10">
     <!-- مسیر راهنما (Breadcrumb) -->

@@ -1,4 +1,3 @@
-<!-- app/components/shared/MobileBottomNav.vue -->
 <template>
   <nav
     aria-label="ناوبری اصلی موبایل"

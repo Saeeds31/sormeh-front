@@ -1,4 +1,3 @@
-<!-- app/pages/product/[id].vue -->
 <script setup>
 import { useApi } from "@/composables/api/useApi";
 import { useRoute } from "vue-router";

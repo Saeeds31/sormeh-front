@@ -1,4 +1,3 @@
-<!-- components/product/StockAlertButton.vue -->
 <template>
   <div class="flex items-center gap-2">
     <!-- حالت درخواست ثبت شده -->

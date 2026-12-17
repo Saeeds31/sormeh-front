@@ -1,4 +1,3 @@
-<!-- app/components/product/title.vue -->
 <template>
   <div class="space-y-4" dir="rtl">
     <!-- سطر بالا: عنوان محصول + دکمه‌های علاقه‌مندی و اشتراک‌گذاری -->

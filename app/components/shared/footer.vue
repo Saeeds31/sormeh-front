@@ -1,4 +1,3 @@
-<!-- app/components/shared/footer.vue -->
 <template>
   <div class="!my-6">
     <!-- نوار ارتباطی بالای فوتر -->

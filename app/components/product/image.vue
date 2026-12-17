@@ -1,4 +1,3 @@
-<!-- app/components/product/image.vue -->
 <script setup>
 const { $getImageUrl } = useNuxtApp();
 

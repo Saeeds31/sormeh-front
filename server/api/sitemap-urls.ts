@@ -1,4 +1,3 @@
-// server/api/sitemap-urls.ts
 export default defineEventHandler(async () => {
   try {
     const data = await $fetch<{

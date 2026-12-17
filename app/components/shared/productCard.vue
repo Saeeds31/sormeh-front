@@ -1,4 +1,3 @@
-<!-- app/components/shared/productCard.vue -->
 <template>
   <NuxtLink
     :to="productUrl"

@@ -1,4 +1,3 @@
-<!-- app/components/cart/Sidebar.vue -->
 <template>
   <Transition name="overlay">
     <div

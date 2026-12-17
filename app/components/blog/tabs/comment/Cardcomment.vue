@@ -1,4 +1,3 @@
-<!-- app/components/blog/tabs/comment/Cardcomment.vue -->
 <template>
   <div class="sm:px-6 py-5">
     <div

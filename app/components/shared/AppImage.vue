@@ -1,5 +1,3 @@
-<!-- app/components/shared/AppImage.vue -->
-
 <template>
   <img
     :src="displaySrc"

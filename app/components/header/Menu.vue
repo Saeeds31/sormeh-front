@@ -1,9 +1,5 @@
-<!-- app/components/header/Menu.vue -->
 <template>
-  <nav
-    class="menu-nav w-full bg-white relative z-40"
-    style="--mega-menu-top: 160px"
-  >
+  <nav class="menu-nav w-full bg-white relative z-40">
     <div class="mx-auto">
       <div class="flex items-center justify-between">
         <div class="hidden md:flex items-center">
@@ -16,8 +12,10 @@
             >
               <button
                 type="button"
+                ref="megaMenuTrigger"
                 class="flex bg-secondary text-white items-center gap-2 text-sm py-3 px-4 rounded-lg transition-colors"
                 :class="{ 'text-[#4B2A7B]': megaMenuOpen }"
+                :aria-expanded="megaMenuOpen"
               >
                 <span>دسته بندی محصولات</span>
                 <svg
@@ -43,11 +41,15 @@
                   class="mega-menu-panel fixed left-1/2 -translate-x-1/2 w-[calc(100vw-32px)] bg-white border border-gray-200 shadow-[0_15px_40px_rgba(0,0,0,0.1)] rounded-b-xl overflow-hidden z-[60]"
                   @mouseenter="openMegaMenu"
                   @mouseleave="scheduleCloseMegaMenu"
+                  :style="{
+                    top: `${megaMenuTop}px`,
+                    '--mega-menu-top': `${megaMenuTop}px`,
+                  }"
                 >
-                  <div class="flex min-h-[460px] max-h-[540px]">
+                  <div class="mega-menu-content flex">
                     <!-- ستون سمت راست: دسته‌های اصلی -->
                     <div
-                      class="w-[230px] bg-[#F8F5FB] border-l border-gray-200 py-3 overflow-y-auto"
+                      class="w-[230px] bg-[#F8F5FB] border-l border-gray-200 py-3 overflow-y-auto overscroll-contain"
                     >
                       <NuxtLink
                         v-for="cat in categories"
@@ -71,7 +73,9 @@
                     </div>
 
                     <!-- بخش چپ: ستون‌های زیرمجموعه -->
-                    <div class="flex-1 bg-white px-8 py-6 overflow-y-auto">
+                    <div
+                      class="flex-1 bg-white px-8 py-6 overflow-y-auto overscroll-contain"
+                    >
                       <div
                         v-if="activeMegaCategory && activeMegaColumns.length"
                         class="grid grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-8"
@@ -234,7 +238,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, onBeforeUnmount } from "vue";
 import { useRoute } from "vue-router";
 import { useApi } from "@/composables/api/useApi";
 
@@ -253,6 +257,10 @@ const route = useRoute();
 const activeMobileSub = ref(null);
 
 const megaMenuOpen = ref(false);
+const megaMenuTrigger = ref(null);
+const megaMenuTop = ref(0);
+let previousPageOverflow = null;
+
 const activeMegaCategory = ref(null);
 let closeTimer = null;
 
@@ -335,31 +343,73 @@ const activeMegaColumns = computed(() => {
   }));
 });
 
-const openMegaMenu = () => {
-  if (closeTimer) {
+const closeMegaMenu = () => {
+  if (closeTimer !== null) {
     clearTimeout(closeTimer);
     closeTimer = null;
   }
+
+  megaMenuOpen.value = false;
+  window.removeEventListener("resize", updateMegaMenuPosition);
+
+  if (previousPageOverflow !== null) {
+    const rootStyle = document.documentElement.style;
+    const { value, priority } = previousPageOverflow;
+
+    if (value) {
+      rootStyle.setProperty("overflow", value, priority);
+    } else {
+      rootStyle.removeProperty("overflow");
+    }
+
+    previousPageOverflow = null;
+  }
+};
+
+const updateMegaMenuPosition = () => {
+  const trigger = megaMenuTrigger.value;
+
+  // مثلاً وقتی عرض صفحه کم شده و دکمهٔ دسکتاپ پنهان می‌شود.
+  if (!trigger?.getClientRects().length) {
+    closeMegaMenu();
+    return;
+  }
+
+  megaMenuTop.value = trigger.getBoundingClientRect().bottom;
+};
+
+const openMegaMenu = () => {
+  if (closeTimer !== null) {
+    clearTimeout(closeTimer);
+    closeTimer = null;
+  }
+
+  if (megaMenuOpen.value || !megaMenuTrigger.value?.getClientRects().length) {
+    return;
+  }
+
+  const rootStyle = document.documentElement.style;
+  previousPageOverflow = {
+    value: rootStyle.getPropertyValue("overflow"),
+    priority: rootStyle.getPropertyPriority("overflow"),
+  };
+  rootStyle.setProperty("overflow", "hidden");
+
+  updateMegaMenuPosition();
   megaMenuOpen.value = true;
+  window.addEventListener("resize", updateMegaMenuPosition);
+
   if (!activeMegaCategory.value && categories.value.length) {
     activeMegaCategory.value = categories.value[0];
   }
 };
 
 const scheduleCloseMegaMenu = () => {
-  if (closeTimer) clearTimeout(closeTimer);
-  closeTimer = setTimeout(() => {
-    megaMenuOpen.value = false;
-  }, 120);
+  if (closeTimer !== null) clearTimeout(closeTimer);
+  closeTimer = setTimeout(closeMegaMenu, 120);
 };
-const closeMegaMenu = () => {
-  if (closeTimer) {
-    clearTimeout(closeTimer);
-    closeTimer = null;
-  }
 
-  megaMenuOpen.value = false;
-};
+onBeforeUnmount(closeMegaMenu);
 
 const isActive = (link) => {
   if (!link || link === "#") return false;
@@ -380,6 +430,7 @@ watch(
   () => route.fullPath,
   () => {
     activeMobileSub.value = null;
+    closeMegaMenu();
   },
 );
 </script>
@@ -397,9 +448,12 @@ watch(
   opacity: 0;
   transform: translateY(8px);
 }
-
+.mega-menu-content {
+  height: clamp(0px, calc(100dvh - var(--mega-menu-top) - 16px), 460px);
+}
 .mega-menu-panel {
-  top: var(--mega-menu-top, 160px);
+  --mega-menu-available: max(0px, calc(100dvh - var(--mega-menu-top) - 16px));
+  max-height: var(--mega-menu-available);
 }
 
 @media (max-width: 767px) {

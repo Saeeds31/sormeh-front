@@ -1,4 +1,3 @@
-// composables/axios.js
 import axios from "axios";
 import { useAuth } from "~/composables/useAuth";
 export default defineNuxtPlugin(() => {

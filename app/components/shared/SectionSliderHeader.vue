@@ -1,4 +1,3 @@
-<!-- app/components/shared/SectionSliderHeader.vue -->
 <template>
   <div class="flex items-center justify-between gap-3" :class="wrapperClass">
     <!-- Title (Right in RTL layouts) -->

@@ -1,4 +1,3 @@
-<!-- app/pages/payment/index.vue -->
 <template>
   <div class="container space-y-6 md:space-y-10 pb-28 md:pb-10" dir="rtl">
     <!-- هدر دسکتاپ -->

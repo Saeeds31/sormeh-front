@@ -1,4 +1,3 @@
-<!-- app/components/products/FilterMobile.vue -->
 <template>
   <div class="lg:hidden w-full">
     <!-- Tabs Slider -->

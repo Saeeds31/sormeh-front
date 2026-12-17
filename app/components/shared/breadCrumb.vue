@@ -1,4 +1,3 @@
-<!-- components/shared/breadCrumb.vue -->
 <template>
   <nav
     class="flex items-center flex-wrap gap-1 md:gap-2 text-[10px] md:text-sm bg-secondary-fade p-2 md:p-4 rounded-lg"

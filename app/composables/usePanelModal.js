@@ -1,4 +1,3 @@
-// app/composables/usePanelModal.js
 export const usePanelModal = () => {
   const isAnyModalOpen = useState("panel_modal_open", () => false);
 

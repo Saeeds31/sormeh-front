@@ -1,4 +1,3 @@
-<!-- app/components/products/rangprice.vue -->
 <template>
   <div class="border rounded-inner p-4 mb-6 mt-2">
     <h3 class="font-bold mb-3">محدوده قیمت</h3>

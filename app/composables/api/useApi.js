@@ -1,4 +1,3 @@
-// composables/api/useApi.js
 export const useApi = () => {
   const { $api } = useNuxtApp();
 

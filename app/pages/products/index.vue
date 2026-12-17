@@ -1,4 +1,3 @@
-<!-- pages/products/index.vue -->
 <template>
   <main class="container mx-auto" dir="rtl">
     <sharedBreadCrumb :items="[{ label: 'محصولات', href: '/products' }]" />

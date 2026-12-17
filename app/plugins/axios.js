@@ -1,4 +1,3 @@
-// plugins/axios.js
 import axios from "axios";
 import { getCookie as h3GetCookie } from "h3";
 import { useAuth } from "~/composables/useAuth";
