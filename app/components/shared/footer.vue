@@ -89,28 +89,16 @@
           </h4>
           <div class="space-y-4 pr-2">
             <div class="flex items-center md:items-end gap-4">
-              <a href="https://samandehi.ir" target="_blank" rel="noopener">
-                <img
-                  src="/images/samandehi.svg"
-                  alt="ساماندهی"
-                  class="h-24 md:h-28 w-auto object-contain"
-                />
-                <span class="text-[9px] text-gray-700 mt-1 block text-center">
-                  samandehi.ir
-                </span>
-              </a>
               <a
-                href="https://trustseal.enamad.ir/?id=8819003&Code=ly41dSxrQH1mUoZcIrufXW10l2uyLTjw"
-                target="_blank"
-                rel="noopener noreferrer"
                 referrerpolicy="origin"
-              >
-                <img
+                target="_blank"
+                href="https://trustseal.enamad.ir/?id=8819003&Code=ly41dSxrQH1mUoZcIrufXW10l2uyLTjw"
+                ><img
+                  referrerpolicy="origin"
                   src="https://trustseal.enamad.ir/logo.aspx?id=8819003&Code=ly41dSxrQH1mUoZcIrufXW10l2uyLTjw"
                   alt="نماد اعتماد الکترونیکی"
-                  class="h-24 md:h-24 w-auto object-contain cursor-pointer"
+                  style="cursor: pointer"
                   code="ly41dSxrQH1mUoZcIrufXW10l2uyLTjw"
-                  referrerpolicy="origin"
                 />
                 <span class="text-[9px] text-gray-700 mt-1 block text-center">
                   eNAMAD.ir

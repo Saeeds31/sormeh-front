@@ -92,10 +92,9 @@
 
         <!-- Pagination -->
         <ProductsPagination
-          v-if="pagination && !searchQuery"
+          v-if="totalPages > 1 && !searchQuery.trim()"
           v-model="currentPage"
-          :total-items="pagination.total"
-          :items-per-page="pagination.per_page"
+          :total-pages="totalPages"
           class="mt-10 flex justify-center"
         />
       </div>
@@ -147,6 +146,21 @@ const blogs = computed(() => {
 });
 
 const pagination = computed(() => blogStore.pagination);
+const totalPages = computed(() => {
+  const total = Number(pagination.value?.total);
+  const perPage = Number(pagination.value?.per_page);
+
+  if (
+    !Number.isFinite(total) ||
+    !Number.isFinite(perPage) ||
+    total < 0 ||
+    perPage <= 0
+  ) {
+    return 1;
+  }
+
+  return Math.max(1, Math.ceil(total / perPage));
+});
 
 // فیلتر زنده سمت کلاینت روی عنوان و توضیحات
 const filteredBlogs = computed(() => {

@@ -15,9 +15,16 @@
       />
 
       <div class="flex-1">
-        <ProductsSort class="hidden lg:block" v-model="sortBy" :total="paginationData?.total ?? 0" />
+        <ProductsSort
+          class="hidden lg:block"
+          v-model="sortBy"
+          :total="paginationData?.total ?? 0"
+        />
 
-        <div v-if="activeFilters.length" class="flex flex-wrap items-center justify-start gap-3 my-3">
+        <div
+          v-if="activeFilters.length"
+          class="flex flex-wrap items-center justify-start gap-3 my-3"
+        >
           <!-- دکمه حذف همه فیلترها -->
           <button
             @click="clearAllFilters"
@@ -35,7 +42,10 @@
               class="flex items-center gap-2 border-2 !border-gray-200 bg-white px-3 py-1.5 rounded-md text-xs text-gray-500"
             >
               {{ filter.label }}
-              <X class="w-3 h-3 cursor-pointer hover:text-red-500" @click="removeFilter(filter)" />
+              <X
+                class="w-3 h-3 cursor-pointer hover:text-red-500"
+                @click="removeFilter(filter)"
+              />
             </div>
           </div>
         </div>
@@ -59,17 +69,28 @@
           خطا در دریافت محصولات
         </div>
 
-        <div v-else-if="!products?.length" class="text-center text-gray-500 mt-6">
+        <div
+          v-else-if="!products?.length"
+          class="text-center text-gray-500 mt-6"
+        >
           محصولی یافت نشد.
         </div>
 
         <div v-else id="productList" class="mt-5">
           <div class="flex flex-col gap-3 sm:hidden">
-            <ProductCardHorizontal v-for="item in products" :key="item.id" :product="item" />
+            <ProductCardHorizontal
+              v-for="item in products"
+              :key="item.id"
+              :product="item"
+            />
           </div>
 
           <div class="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <SharedProductCard v-for="item in products" :key="item.id" :product="item" />
+            <SharedProductCard
+              v-for="item in products"
+              :key="item.id"
+              :product="item"
+            />
           </div>
         </div>
 
@@ -140,8 +161,12 @@ const readCategories = (query) => {
       .filter((id) => id !== undefined && id !== null);
   }
   if (query.category_ids) {
-    return String(query.category_ids).split(",");
+    return String(query.category_ids)
+      .split(",")
+      .filter(Boolean)
+      .map((id) => findCategory(id)?.id ?? id);
   }
+
   return [];
 };
 
@@ -169,8 +194,7 @@ const activeFilters = computed(() => {
   if (filters.value.search)
     tags.push({ label: `جستجو: ${filters.value.search}`, key: "search" });
 
-  if (filters.value.inStock)
-    tags.push({ label: "فقط موجود", key: "inStock" });
+  if (filters.value.inStock) tags.push({ label: "فقط موجود", key: "inStock" });
 
   if (filters.value.categories.length > 0)
     filters.value.categories.forEach((cate) => {

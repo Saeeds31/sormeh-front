@@ -8,11 +8,18 @@
         class="page-btn arrow-btn"
         aria-label="صفحه قبل"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
-             viewBox="0 0 24 24" fill="none" stroke="currentColor" 
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                       <polyline points="9 18 15 12 9 6"></polyline>
-
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </button>
 
@@ -37,9 +44,17 @@
         class="page-btn arrow-btn"
         aria-label="صفحه بعد"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
-             viewBox="0 0 24 24" fill="none" stroke="currentColor" 
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
@@ -47,79 +62,87 @@
 
     <!-- نمایش اطلاعات صفحه فعلی -->
     <div class="page-info">
-      صفحه {{ toPersianNum(currentPageInternal) }} از {{ toPersianNum(totalPages) }}
+      صفحه {{ toPersianNum(currentPageInternal) }} از
+      {{ toPersianNum(totalPages) }}
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, watch, ref } from 'vue'
+import { computed, watch, ref } from "vue";
 
 const props = defineProps({
   modelValue: {
     type: Number,
-    default: 1
+    default: 1,
   },
   totalPages: {
     type: Number,
-    default: 25
-  }
-})
+    default: 1,
+  },
+});
 
-const emit = defineEmits(['update:modelValue', 'page-change'])
+const emit = defineEmits(["update:modelValue", "page-change"]);
 
 // internal state برای v-model
-const currentPageInternal = ref(props.modelValue)
+const currentPageInternal = ref(props.modelValue);
 
 // همگام‌سازی با prop در صورت تغییر
-watch(() => props.modelValue, (val) => {
-  currentPageInternal.value = val
-})
+watch(
+  () => props.modelValue,
+  (val) => {
+    currentPageInternal.value = val;
+  },
+);
 
 // ارسال تغییرات به parent
 watch(currentPageInternal, (val) => {
-  emit('update:modelValue', val)
-  emit('page-change', val)
-})
+  emit("update:modelValue", val);
+  emit("page-change", val);
+});
 
 // تبدیل اعداد انگلیسی به فارسی
 const toPersianNum = (num) => {
-  const persianDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹']
-  return num.toString().split('').map(d => persianDigits[d] || d).join('')
-}
+  const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+  return num
+    .toString()
+    .split("")
+    .map((d) => persianDigits[d] || d)
+    .join("");
+};
 
 // محاسبه صفحات قابل نمایش
 const visiblePages = computed(() => {
-  const pages = []
-  const total = props.totalPages
-  const current = currentPageInternal.value
+  const pages = [];
+  const total = props.totalPages;
+  const current = currentPageInternal.value;
 
   if (total <= 7) {
-    for (let i=1; i<=total; i++) pages.push(i)
+    for (let i = 1; i <= total; i++) pages.push(i);
   } else {
     if (current <= 4) {
-      pages.push(1,2,3,4,5,'...',total)
-    } else if (current >= total-3) {
-      pages.push(1,'...',total-4,total-3,total-2,total-1,total)
+      pages.push(1, 2, 3, 4, 5, "...", total);
+    } else if (current >= total - 3) {
+      pages.push(1, "...", total - 4, total - 3, total - 2, total - 1, total);
     } else {
-      pages.push(1,'...',current-1,current,current+1,'...',total)
+      pages.push(1, "...", current - 1, current, current + 1, "...", total);
     }
   }
-  return pages
-})
+  return pages;
+});
 
 // متدها
 const goToPage = (page) => {
-  if (page >= 1 && page <= props.totalPages) currentPageInternal.value = page
-}
+  if (page >= 1 && page <= props.totalPages) currentPageInternal.value = page;
+};
 
 const nextPage = () => {
-  if (currentPageInternal.value < props.totalPages) currentPageInternal.value++
-}
+  if (currentPageInternal.value < props.totalPages) currentPageInternal.value++;
+};
 
 const prevPage = () => {
-  if (currentPageInternal.value > 1) currentPageInternal.value--
-}
+  if (currentPageInternal.value > 1) currentPageInternal.value--;
+};
 </script>
 
 <style scoped>
@@ -131,9 +154,15 @@ const prevPage = () => {
   gap: 20px;
 }
 
-.flex { display: flex; }
-.items-center { align-items: center; }
-.gap-2 { gap: 8px; }
+.flex {
+  display: flex;
+}
+.items-center {
+  align-items: center;
+}
+.gap-2 {
+  gap: 8px;
+}
 
 .page-btn {
   min-width: 32px;
@@ -195,6 +224,10 @@ const prevPage = () => {
 }
 
 @media (max-width: 768px) {
-  .page-btn { min-width: 32px; height: 32px; font-size: 13px; }
+  .page-btn {
+    min-width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
 }
 </style>
