@@ -160,7 +160,7 @@
                 </label>
 
                 <!-- کارت به کارت -->
-                <label
+                <!-- <label
                   class="bg-white border rounded-xl p-3.5 flex items-center justify-between cursor-pointer transition shadow-xs"
                   :class="
                     paymentMethod === 'card_transfer'
@@ -193,7 +193,7 @@
                       class="accent-emerald-500 w-4 h-4 cursor-pointer"
                     />
                   </div>
-                </label>
+                </label> -->
               </div>
 
               <!-- راهنمای کارت به کارت -->
