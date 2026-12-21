@@ -258,6 +258,8 @@ export const useApi = () => {
     const res = await $api.post("/front/checkout-summary", {
       address_id: data.address_id,
       shipping_id: data.shipping_id,
+      gateway: data.gateway,
+      payment_method: data.payment_method,
       coupon_code: data.coupon_code || "",
       reservation_order_id: data.reservation_order_id || "",
     });
