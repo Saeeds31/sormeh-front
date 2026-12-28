@@ -1,74 +1,37 @@
 <template>
-  <NuxtLink
-    :to="productUrl"
-    @click="saveLocation"
-    class="w-full rounded-2xl bg-white border border-gray-200 p-3 flex flex-col justify-between relative hover:shadow-xl hover:border-gray-300 transition-all duration-300 group overflow-hidden"
-  >
-    <div
-      class="absolute top-7 -right-1 flex flex-col items-end gap-1.5 z-10 select-none"
-    >
-      <span
-        v-if="hasDiscount && discountPercentage > 0"
-        class="bg-[#E63963] text-white text-sm font-bold px-5 py-1.5 rounded-lg shadow-xs"
-      >
+  <NuxtLink :to="productUrl" @click="saveLocation"
+    class="w-full rounded-2xl bg-white border border-gray-200 p-3 flex flex-col justify-between relative hover:shadow-xl hover:border-gray-300 transition-all duration-300 group overflow-hidden">
+    <div class="absolute top-7 -right-1 flex flex-col items-end gap-1.5 z-10 select-none">
+      <span v-if="hasDiscount && discountPercentage > 0"
+        class="bg-[#E63963] text-white text-sm font-bold px-5 py-1.5 rounded-lg shadow-xs">
         {{ discountPercentage }}%
       </span>
-      <span
-        v-if="isNewProduct"
-        class="bg-[#486332] text-white text-sm font-medium px-5 py-1.5 rounded-l-lg shadow-xs"
-      >
+      <span v-if="isNewProduct" class="bg-[#486332] text-white text-sm font-medium px-5 py-1.5 rounded-l-lg shadow-xs">
         جدید
       </span>
-      <span
-        v-if="isTrending"
-        class="bg-[#b3e655] text-gray-900 text-sm font-bold px-5 py-1.5 rounded-l-lg shadow-xs"
-      >
+      <span v-if="isTrending" class="bg-[#b3e655] text-gray-900 text-sm font-bold px-5 py-1.5 rounded-l-lg shadow-xs">
         ترند
       </span>
     </div>
 
-    <button
-      type="button"
-      @click.stop.prevent="toggleFavorite"
-      class="absolute top-6 left-5 w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center bg-white/95 backdrop-blur-xs shadow-xs transition-all active:scale-90 z-10 hover:border-gray-300 hover:bg-white"
-    >
-      <img
-        v-if="isFavoriteComputed"
-        src="/icons/heart-red.svg"
-        alt="علاقه‌مندی"
-        class="w-4 h-4"
-      />
-      <img
-        v-else
-        src="/icons/heart.svg"
-        alt="علاقه‌مندی"
-        class="w-4 h-4 opacity-70 group-hover:opacity-100"
-      />
+    <button type="button" @click.stop.prevent="toggleFavorite"
+      class="absolute top-6 left-5 w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center bg-white/95 backdrop-blur-xs shadow-xs transition-all active:scale-90 z-10 hover:border-gray-300 hover:bg-white">
+      <img v-if="isFavoriteComputed" src="/icons/heart-red.svg" alt="علاقه‌مندی" class="w-4 h-4" />
+      <img v-else src="/icons/heart.svg" alt="علاقه‌مندی" class="w-4 h-4 opacity-70 group-hover:opacity-100" />
     </button>
 
-    <div
-      class="w-full h-48 md:h-72 flex items-center justify-center overflow-hidden relative rounded-lg border mb-4"
-    >
-      <SharedAppImage
-        v-if="imageSrc"
-        :src="imageSrc"
-        :alt="product?.title || 'محصول'"
-        format="webp"
-        loading="lazy"
-        img-class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-      />
+    <div class="w-full h-48 md:h-72 flex items-center justify-center overflow-hidden relative rounded-lg border mb-4">
+      <SharedAppImage v-if="imageSrc" :src="imageSrc" :alt="product?.title || 'محصول'" format="webp" loading="lazy"
+        img-class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
     </div>
 
     <div class="text-right min-h-[56px] flex flex-col justify-start">
       <h2
-        class="text-xs md:text-sm font-bold text-gray-900 line-clamp-2 leading-relaxed group-hover:text-purple-900 transition-colors"
-      >
+        class="text-xs md:text-sm font-bold text-gray-900 line-clamp-2 leading-relaxed group-hover:text-purple-900 transition-colors">
         {{ product?.title || product?.name || "عنوان محصول" }}
       </h2>
-      <span
-        v-if="product?.en_title || product?.subtitle"
-        class="text-xs text-gray-400 font-normal line-clamp-1 mt-0.5 dir-ltr text-right"
-      >
+      <span v-if="product?.en_title || product?.subtitle"
+        class="text-xs text-gray-400 font-normal line-clamp-1 mt-0.5 dir-ltr text-right">
         {{ product?.en_title || product?.subtitle }}
       </span>
     </div>
@@ -76,22 +39,27 @@
     <div class="w-full border-t border-dashed border-gray-200 my-2"></div>
 
     <div class="flex flex-row-reverse items-center justify-between gap-2 pt-1">
-      <div
-        v-if="product?.status !== 'unpublished'"
-        class="flex flex-col text-left"
-      >
-        <div class="flex items-baseline gap-1">
-          <span class="font-bold text-sm md:text-base text-gray-900">
-            {{ formatPrice(finalPrice) }}
-          </span>
-          <span class="text-xs text-gray-500 font-normal">تومان</span>
-        </div>
-        <div
-          v-if="hasDiscount"
-          class="text-xs text-gray-400 line-through decoration-red-500/80"
-        >
-          {{ formatPrice(originalPrice) }} تومان
-        </div>
+      <div v-if="product?.status !== 'unpublished'" class="flex flex-col text-left">
+        <template v-if="!product.price_is_usd">
+          <div class="flex items-baseline gap-1">
+            <span class="font-bold text-sm md:text-base text-gray-900">
+              {{ formatPrice(finalPrice) }}
+            </span>
+            <span class="text-xs text-gray-500 font-normal">تومان</span>
+          </div>
+          <div v-if="hasDiscount" class="text-xs text-gray-400 line-through decoration-red-500/80">
+            {{ formatPrice(originalPrice) }} تومان
+          </div>
+        </template>
+        <template v-else>
+          <div class="flex items-baseline gap-1">
+            <span class="font-bold text-sm md:text-base text-gray-900">
+              {{ formatPrice(product.price_usd) }}
+              $
+            </span>
+            <span class="text-xs text-gray-500 font-normal">دلار</span>
+          </div>
+        </template>
       </div>
 
       <div v-else class="text-right">
@@ -176,9 +144,9 @@ const originalPrice = computed(() => Number(props.product?.price || 0));
 const finalPrice = computed(() =>
   Number(
     props.product?.final_price ??
-      props.product?.sale_price ??
-      props.product?.price ??
-      0,
+    props.product?.sale_price ??
+    props.product?.price ??
+    0,
   ),
 );
 const hasDiscount = computed(() => originalPrice.value > finalPrice.value);
