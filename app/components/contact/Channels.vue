@@ -1,0 +1,230 @@
+<template>
+  <section class="flex w-full flex-col py-4" dir="rtl">
+    <div class="relative mb-8 flex items-center justify-between">
+      <div class="relative z-10 bg-white pr-4">
+        <h2
+          class="flex items-center gap-2 text-lg md:text-base font-bold text-strong pl-2 lg:text-xl"
+        >
+          <span class="inline-block h-6 w-[2px] rounded-full bg-[#4a2e56]" />
+          راه های ارتباطی
+        </h2>
+      </div>
+      <div
+        class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gray-200"
+      />
+
+      <div class="relative z-10 bg-white pr-6 text-[#4a2e56]">
+        <Frame />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+      <div
+        class="flex min-h-[190px] flex-col justify-between rounded-xl border border-gray-200 bg-white p-4"
+      >
+        <div class="flex w-full flex-col items-start">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-white text-[#4a2e56] shadow-sm"
+          >
+            <Phone :size="20" :stroke-width="1.75" />
+          </div>
+
+          <div class="mt-6 w-full text-right">
+            <span class="block text-sm md:text-base font-bold text-strong"
+              >شماره تماس</span
+            >
+            <span class="mt-1 block text-xs text-gray-400">
+              شنبه تا پنجشنبه 10:00 صبح الی 21:00
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col items-start gap-1 border-t border-dashed border-gray-200 h-12 pt-3 text-xs md:text-sm font-bold text-[#4a2e56]"
+        >
+          <a
+            :href="`tel:${info.rawMobile}`"
+            class="flex items-center gap-1.5 transition hover:opacity-80"
+            dir="ltr"
+          >
+            <span>{{ info.mobile }}</span>
+            <Smartphone :size="14" :stroke-width="2" />
+          </a>
+
+          <a
+            v-if="info.rawPhone"
+            :href="`tel:${info.rawPhone}`"
+            class="flex items-center gap-1.5 transition hover:opacity-80"
+            dir="ltr"
+          >
+            <span>{{ info.phone }}</span>
+            <Phone :size="14" :stroke-width="2" />
+          </a>
+        </div>
+      </div>
+
+      <a
+        :href="info.instagramUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex min-h-[190px] flex-col justify-between rounded-xl border border-gray-200 bg-white p-4 transition hover:border-[#4a2e56]/40"
+      >
+        <div class="flex w-full flex-col items-start">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-white text-[#4a2e56] shadow-sm"
+          >
+            <Instagram :size="20" :stroke-width="1.75" />
+          </div>
+
+          <div class="mt-6 w-full text-right">
+            <span class="block text-sm md:text-base font-bold text-strong"
+              >اینستاگرام</span
+            >
+            <span class="mt-1 block text-xs text-gray-400">
+              ای دی پیج اینستاگرام سرمه آنلاین (گلشهر)
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-dashed border-gray-200 h-12 pt-3 text-center"
+        >
+          <span
+            class="block text-xs md:text-sm font-bold text-[#4a2e56]"
+            dir="ltr"
+          >
+            {{ info.instagramId }}
+          </span>
+        </div>
+      </a>
+
+      <a
+        :href="info.whatsappUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex min-h-[190px] flex-col justify-between rounded-xl border border-gray-200 bg-white p-4 transition hover:border-[#4a2e56]/40"
+      >
+        <div class="flex w-full flex-col items-start">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-white text-[#4a2e56] shadow-sm"
+          >
+            <MessageCircle :size="20" :stroke-width="1.75" />
+          </div>
+
+          <div class="mt-6 w-full text-right">
+            <span class="block text-sm md:text-base font-bold text-strong"
+              >واتس آپ</span
+            >
+            <span class="mt-1 block text-xs text-gray-400">
+              ای دی واتس آپ سرمه آنلاین (گلشهر)
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-dashed border-gray-200 h-12 pt-3 text-center"
+        >
+          <span
+            class="block text-xs md:text-sm font-bold text-[#4a2e56]"
+            dir="ltr"
+          >
+            {{ info.whatsappId }}
+          </span>
+        </div>
+      </a>
+      <a
+        :href="info.baleUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex min-h-[190px] flex-col justify-between rounded-xl border border-gray-200 bg-white p-4 transition hover:border-[#4a2e56]/40"
+      >
+        <div class="flex w-full flex-col items-start">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-white text-[#4a2e56] shadow-sm"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.2 13.6-3.4-3.4 1.4-1.4 2 2 4.8-4.8 1.4 1.4z"
+              />
+            </svg>
+          </div>
+
+          <div class="mt-6 w-full text-right">
+            <span class="block text-sm md:text-base font-bold text-strong"
+              >بله</span
+            >
+            <span class="mt-1 block text-xs text-gray-400">
+              ای دی پلتفرم ایرانی بله سرمه آنلاین (گلشهر)
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-dashed border-gray-200 h-12 pt-3 text-center"
+        >
+          <span
+            class="block text-xs md:text-sm font-bold text-[#4a2e56]"
+            dir="ltr"
+          >
+            {{ info.baleId }}
+          </span>
+        </div>
+      </a>
+      <div
+        class="flex min-h-[190px] flex-col justify-between rounded-xl border border-gray-200 bg-white p-4"
+      >
+        <div class="flex w-full flex-col items-start">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-white text-[#4a2e56] shadow-sm"
+          >
+            <MapPin :size="20" :stroke-width="1.75" />
+          </div>
+
+          <div class="mt-6 w-full text-right">
+            <span class="block text-sm md:text-base font-bold text-strong"
+              >آدرس</span
+            >
+            <span class="mt-1 block text-xs text-gray-400">
+              آدرس فروشگاه حضوری سرمه آنلاین (شعبه اصلی)
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-dashed border-gray-200 h-12 pt-3 text-right"
+        >
+          <p class="text-xs font-bold leading-6 text-[#4a2e56]">
+            {{ info.address }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script setup>
+import { computed } from "vue";
+import {
+  Instagram,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Smartphone,
+} from "lucide-vue-next";
+import Frame from "../icon/Frame.vue";
+import { useContactLinks } from "~/composables/useContactLinks";
+
+const props = defineProps({
+  contactInfo: {
+    type: Object,
+    default: () => ({}),
+  },
+});
+
+const info = computed(() => useContactLinks(props.contactInfo || {}));
+</script>

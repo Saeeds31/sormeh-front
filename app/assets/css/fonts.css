@@ -1,0 +1,81 @@
+﻿@font-face {
+  font-family: yekanbakh;
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url("/fonts/woff2/Yekanbakh-Thin.woff2") format("woff2"),
+    url("/fonts/woff/YekanBakh-Thin.woff") format("woff");
+}
+
+@font-face {
+  font-family: yekanbakh;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/woff2/Yekanbakh-Light.woff2") format("woff2"),
+    url("/fonts/woff/YekanBakh-Light.woff") format("woff");
+}
+
+@font-face {
+  font-family: yekanbakh;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/woff2/Yekanbakh-Regular.woff2") format("woff2"),
+    url("/fonts/woff/YekanBakh-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: yekanbakh;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/woff2/Yekanbakh-SemiBold.woff2") format("woff2"),
+    url("/fonts/woff/YekanBakh-SemiBold.woff") format("woff");
+}
+
+@font-face {
+  font-family: yekanbakh;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/woff2/Yekanbakh-Bold.woff2") format("woff2"),
+    url("/fonts/woff/YekanBakh-Bold.woff") format("woff");
+}
+
+@font-face {
+  font-family: yekanbakh;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/woff2/Yekanbakh-ExtraBold.woff2") format("woff2"),
+    url("/fonts/woff/YekanBakh-ExtraBold.woff") format("woff");
+}
+
+@font-face {
+  font-family: yekanbakh;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/woff2/Yekanbakh-Black.woff2") format("woff2"),
+    url("/fonts/woff/YekanBakh-Black.woff") format("woff");
+}
+
+@font-face {
+  font-family: yekanbakh;
+  font-style: normal;
+  font-weight: 950;
+  font-display: swap;
+  src: url("/fonts/woff2/Yekanbakh-ExtraBlack.woff2") format("woff2"),
+    url("/fonts/woff/YekanBakh-ExtraBlack.woff") format("woff");
+}
+
+body {
+  font-family: yekanbakh, sans-serif;
+}
+
+.font100 { font-weight: 100; }
+.font300 { font-weight: 300; }
+.fontbold { font-weight: 700; }
+.font800 { font-weight: 800; }
+.font900 { font-weight: 900; }

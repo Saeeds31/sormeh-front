@@ -1,0 +1,13 @@
+﻿User-agent: *
+Allow: /
+
+# مسیرهای خصوصی و بدون ارزش سئو
+Disallow: /panel/
+Disallow: /user-dashboard/
+Disallow: /cart
+Disallow: /payment/
+Disallow: /shipping
+Disallow: /api-proxy/
+
+# معرفی سایت‌مپ
+Sitemap: https://sormeh-online.com/sitemap.xml
